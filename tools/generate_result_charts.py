@@ -29,7 +29,7 @@ DATA = {
 COLORS = ['#8495ad', '#ae7f9b', '#d59038', '#897db2', '#3b8a89', '#6c91b6', '#34465e', '#2674d9']
 MARKERS = ['x', '+', '^', 'v', 's', 'd', 'D', 'o']
 STYLES = [':', '--', '-.', ':', '--', '-.', '--', '-']
-BG = '#fbfdff'; INK = '#405773'; GRID = '#e1ebf5'
+BG = '#ffffff'; INK = '#405773'; GRID = '#e1ebf5'
 
 
 def validate(manuscript=None):
@@ -72,7 +72,7 @@ def save(fig, name):
     fig.savefig(OUT / (name+'.svg'), facecolor=BG, metadata={'Date': None, 'Creator': 'FWBC-VLA; manuscript Table 2'})
     svg = OUT / (name+'.svg')
     svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
-    preview = ROOT.parent / 'artifacts/homepage-blue-20261202'
+    preview = ROOT.parent / 'artifacts/homepage-white-20261202'
     preview.mkdir(parents=True, exist_ok=True)
     fig.savefig(preview / (name+'.png'), dpi=180, facecolor=BG)
     plt.close(fig)
@@ -95,6 +95,19 @@ def render():
         for x,y in enumerate(task['rates'][-1]):
             ax.annotate(f'{y}%', (x,y), xytext=(0,11), textcoords='offset points', ha='center', va='bottom', color=COLORS[-1], fontsize=9.5, fontweight=600, zorder=30)
         save(fig, task['id']+'-stages')
+        fig = plt.figure(figsize=(5.7, 3.75), facecolor=BG)
+        ax = base_axes(fig, [.12, .18, .83, .73])
+        ax.set_xlim(-.65, 7.65)
+        labels = ['Open\nVLA', 'Star\nVLA', 'OpenPI\n0.5', 'GR00T\nN1.6', 'ACP', 'Force\nVLA', 'FWBC\nGT', 'FWBC\nVLA']
+        for i, rates in enumerate(task['rates']):
+            value = rates[-1]
+            bar = ax.bar(i, value, width=.65, color=COLORS[i], zorder=3)
+            if i == 6:
+                bar[0].set_hatch('///'); bar[0].set_edgecolor('#ffffff')
+            ax.text(i, value+2.5, f'{value}%', ha='center', va='bottom', fontsize=9,
+                    color=COLORS[i] if i==7 else INK, fontweight=600 if i==7 else 400)
+        ax.set_xticks(range(8)); ax.set_xticklabels(labels, fontsize=7.6)
+        save(fig, task['id']+'-final')
     fig = plt.figure(figsize=(10.6, 4.25), facecolor=BG)
     ax = base_axes(fig, [.075, .16, .895, .75]); ax.set_xlim(-.58, 1.58)
     x = np.arange(2); width = .088
@@ -143,4 +156,4 @@ def html_fragments():
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--check-manuscript');args=parser.parse_args()
     validate(args.check_manuscript);render();html_fragments()
-    print('Generated three SVG charts, audit CSV/JSON and accessible stage tables.')
+    print('Generated stage lines and final-stage bars, audit CSV/JSON and accessible tables.')

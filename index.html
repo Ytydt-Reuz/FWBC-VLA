@@ -85,12 +85,12 @@
       }
     </script>
     <link rel="icon" type="image/png" href="assets/logos/fwbc-vla-logo.png">
-    <meta name="theme-color" content="#edf5fc">
+    <meta name="theme-color" content="#ffffff">
     <script>
       try {
         var savedTheme = localStorage.getItem('fwbc-theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
-      } catch (error) {}
+        document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+      } catch (error) { document.documentElement.dataset.theme = 'light'; }
     </script>
     <link rel="stylesheet" href="assets/style.css">
   </head>
@@ -122,7 +122,7 @@
 
     <main class="wrap" id="top">
       <header class="hero">
-        <div class="acceptance-banner"><span class="celebration" aria-hidden="true">🎉</span><span>Accepted at <strong>AAAI 2027</strong></span><span class="celebration" aria-hidden="true">🎉</span></div>
+        <div class="acceptance-banner"><span>Accepted at <strong>AAAI 2027</strong></span><span class="celebration" aria-hidden="true">🎉</span></div>
         <div class="brand" aria-label="FWBC-VLA">
           <img src="assets/logos/fwbc-vla-logo.webp" width="76" height="76" alt="FWBC-VLA: a mobile manipulator with two force-feedback loops" fetchpriority="high">
           <span class="wordmark" aria-hidden="true"><span>FWBC</span><span class="brand-cyan">-</span><span class="brand-blue">VLA</span></span>
@@ -132,7 +132,7 @@
 
         <div class="people">
           <div class="authors" aria-label="Authors">
-            <span>Yutian Zhang<sup>1,*</sup></span><span>Siyuan Ma<sup>4,*</sup></span><span>Liwen Yang<sup>1</sup></span><span>Yang Li<sup>2</sup></span><span>Ce Hao<sup>5</sup></span><i class="author-break" aria-hidden="true"></i><span>Haozhen Chi<sup>1</sup></span><span>Dong Wei<sup>3,†</sup></span><span>Qiaojun Yu<sup>2,†</sup></span><span>Dibo Hou<sup>1,†</sup></span>
+            <span>Yutian Zhang<sup>1,*</sup></span><span>Siyuan Ma<sup>4,*</sup></span><span>Liwen Yang<sup>1</sup></span><span>Yang Li<sup>2</sup></span><span><a href="https://cehao1.github.io/" target="_blank" rel="noopener">Ce Hao</a><sup>5</sup></span><i class="author-break" aria-hidden="true"></i><span><a href="https://scholar.google.com/citations?user=hXH2eGoAAAAJ" target="_blank" rel="noopener">Haozhen Chi</a><sup>1</sup></span><span>Dong Wei<sup>3,†</sup></span><span><a href="https://scholar.google.com/citations?user=hOxT8QUAAAAJ" target="_blank" rel="noopener">Qiaojun Yu</a><sup>2,†</sup></span><span><a href="https://person.zju.edu.cn/en/houdb" target="_blank" rel="noopener">Dibo Hou</a><sup>1,†</sup></span>
           </div>
           <div class="orgs" aria-label="Institution logos">
             <a class="org org-zju" href="https://www.zju.edu.cn/" target="_blank" rel="noopener" title="1 · Zhejiang University"><sup>1</sup><img src="assets/logos/zju.webp" width="48" height="48" alt="Zhejiang University"></a>
@@ -150,8 +150,8 @@
         <div class="resource-bar" aria-label="Project resources">
           <a class="resource-button primary" href="https://arxiv.org/abs/2609.03889" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Zm0 0v5h5M9 12h6M9 16h6"/></svg>arXiv</a>
           <a class="resource-button" href="assets/FWBC-demo.mp4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m8 5 12 7-12 7Z"/></svg>Video</a>
-          <span class="resource-button disabled" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg>Code coming soon</span>
-          <span class="resource-button disabled" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Dataset coming soon</span>
+          <span class="resource-button disabled" aria-disabled="true"><img class="resource-icon github-icon" src="assets/logos/github.svg" width="19" height="19" alt="">Code coming soon</span>
+          <span class="resource-button disabled" aria-disabled="true"><img class="resource-icon huggingface-icon" src="assets/logos/huggingface.svg" width="19" height="19" alt="">Dataset coming soon</span>
           <a class="resource-button" href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 4H5v16h3m8-16h3v16h-3M10 8h4m-4 4h4m-4 4h4"/></svg>BibTeX</a>
         </div>
       </header>
@@ -159,7 +159,7 @@
       <div class="hero-bento" id="demo">
         <figure class="demo-card">
           <div class="media-frame video-frame">
-            <video class="demo-video" controls playsinline preload="none" poster="assets/demo-scene.webp" data-lazy-video aria-label="FWBC-VLA real-world demonstration">
+            <video class="demo-video" controls playsinline preload="none" poster="assets/demo-opening.webp" data-lazy-video aria-label="FWBC-VLA real-world demonstration">
               <source data-src="assets/FWBC-demo.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
@@ -197,36 +197,44 @@
 
       <section id="dataset" class="dataset-section" aria-labelledby="dataset-title">
         <div class="section-head"><div><p class="eyebrow">03 / Data collection</p><h2 id="dataset-title">WL&amp;Arm Dataset</h2></div><span class="status-label">Dataset coming soon</span></div>
-        <div class="dataset-copy">
+        <div class="dataset-layout">
+          <figure class="dataset-visual"><img src="assets/dataset.webp" loading="lazy" alt="WL&Arm dataset composition and Pico-based teleoperation controls"><figcaption class="sr-only">Dataset composition and the teleoperation interface.</figcaption></figure>
+          <div class="dataset-copy">
           <p class="dataset-lede">More than <strong>5,000 episodes.</strong><br>From teleoperation to contact-aware actions.</p>
           <div><p>Wheeled-legged loco-manipulation demonstrations are collected with a Pico-based force-intent interface. High-rate proprioception supports contact estimation; real-robot demonstrations support action learning.</p><p>Force-intent commands are recorded as metadata, rather than used as deployed policy inputs.</p></div>
         </div>
-        <figure class="dataset-visual"><img src="assets/dataset.webp" loading="lazy" alt="WL&Arm dataset composition and Pico-based teleoperation controls"><figcaption class="sr-only">Dataset composition and the teleoperation interface.</figcaption></figure>
+        </div>
         <div class="dataset-strip"><div><strong>200 <span>Hz</span></strong><span>Joint recordings</span></div><div><strong>15 <span>Hz</span></strong><span>Action demonstrations</span></div><div><strong>3 <span>core tasks</span></strong><span>Pick-and-place, wiping, door opening</span></div></div>
       </section>
 
       <section id="results" aria-labelledby="results-title">
-        <div class="section-head"><div><p class="eyebrow">04 / Real-world evaluation</p><h2 id="results-title">Keeping contact through the task</h2></div></div>
+        <div class="section-head"><div><p class="eyebrow">04 / Real-world evaluation</p><h2 id="results-title">Real-World Experiment</h2></div></div>
         <p class="lede">Whiteboard wiping and door opening test the ability to sustain interaction while coordinating arm motion and whole-body stability.</p>
         <figure class="media-frame figure-panel"><img src="assets/realworld-exp.webp" loading="lazy" alt="Baseline failures and FWBC-VLA rollouts in whiteboard wiping and door opening"><figcaption>Representative real-world rollouts across approach, manipulation, and task completion.</figcaption></figure>
+        <div class="result-columns">
         <div class="result-panel stage-results">
-          <div class="results-head"><div><p class="eyebrow">Through the task</p><h3>Success across five stages</h3></div><span>Table 2 · 25 rollouts / task / method</span></div>
-          <p class="chart-intro">Follow each method from approach to completion. Each point reports the fraction of the original 25 rollouts that reaches that stage successfully.</p>
+          <div class="results-head"><div><p class="eyebrow">Stage-by-stage success</p><h3>Through the task</h3></div><span>Table 2 · 25 rollouts / task / method</span></div>
+          <p class="chart-intro">Success through S1–S5, from approach to completion. Each point summarizes the original 25 rollouts.</p>
           <div class="chart-legend" aria-label="Methods shown in all result charts"><!-- stage-method-legend --><span><svg viewBox="0 0 28 14" fill="none" stroke="#8495ad" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28" stroke-dasharray="1 2"/><path d="m10 3 8 8m0-8-8 8"/></svg>OpenVLA</span><span><svg viewBox="0 0 28 14" fill="none" stroke="#ae7f9b" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28" stroke-dasharray="4 2"/><path d="M14 2v10M9 7h10"/></svg>StarVLA</span><span><svg viewBox="0 0 28 14" fill="none" stroke="#d59038" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28" stroke-dasharray="5 2 1 2"/><path d="m14 2 5 9H9Z"/></svg>OpenPI 0.5</span><span><svg viewBox="0 0 28 14" fill="none" stroke="#897db2" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28" stroke-dasharray="1 2"/><path d="m9 3 5 9 5-9Z"/></svg>GR00T N1.6</span><span><svg viewBox="0 0 28 14" fill="none" stroke="#3b8a89" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28" stroke-dasharray="4 2"/><rect x="10" y="3" width="8" height="8"/></svg>ACP</span><span><svg viewBox="0 0 28 14" fill="none" stroke="#6c91b6" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28" stroke-dasharray="5 2 1 2"/><path d="m14 2 4 5-4 5-4-5Z"/></svg>ForceVLA</span><span><svg viewBox="0 0 28 14" fill="none" stroke="#34465e" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28" stroke-dasharray="4 2"/><path d="m14 2 5 5-5 5-5-5Z"/></svg>FWBC-GT</span><span><svg viewBox="0 0 28 14" fill="none" stroke="#2674d9" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28"/><circle cx="14" cy="7" r="4"/></svg>FWBC-VLA</span><!-- /stage-method-legend --></div>
           <div class="stage-chart-grid">
             <figure class="chart-panel"><h4>Whiteboard wiping</h4><div class="chart-scroll" tabindex="0" role="region" aria-label="Whiteboard wiping stage success chart"><img class="stage-chart" src="assets/charts/wiping-stages.svg" loading="lazy" alt="Five-stage success rates: FWBC-VLA achieves 88%, 84%, 76%, 64%, and 64%. All eight methods are shown; exact values are available below."></div><figcaption>Approach → Pick → Wiping → Place → Leave</figcaption></figure>
             <figure class="chart-panel"><h4>Door opening</h4><div class="chart-scroll" tabindex="0" role="region" aria-label="Door opening stage success chart"><img class="stage-chart" src="assets/charts/door-stages.svg" loading="lazy" alt="Five-stage success rates: FWBC-VLA achieves 92%, 84%, 64%, 52%, and 52%. All eight methods are shown; exact values are available below."></div><figcaption>Approach → Grasp → Manipulate → Push → Cross</figcaption></figure>
           </div>
-          <p class="table-note">Each method uses one selected policy checkpoint, fixed across its 25 rollouts per task. Rates are observed rollout proportions, not averages over training seeds.</p>
-          <details class="detail-panel stage-data"><summary>View all stage values from Table 2</summary><div class="detail-body"><!-- stage-data-tables --><h4>Whiteboard wiping</h4><div class="table-shell" tabindex="0" role="region" aria-label="Whiteboard wiping stage values"><table><caption class="sr-only">Whiteboard wiping, all five stages, Table 2</caption><thead><tr><th scope="col">Method</th><th scope="col">S1<br>Approach</th><th scope="col">S2<br>Pick</th><th scope="col">S3<br>Wiping</th><th scope="col">S4<br>Place</th><th scope="col">S5<br>Leave</th></tr></thead><tbody><tr><th scope="row">OpenVLA</th><td>60%</td><td>48%</td><td>4%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">StarVLA</th><td>64%</td><td>56%</td><td>12%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">OpenPI 0.5</th><td>80%</td><td>28%</td><td>20%</td><td>12%</td><td>12%</td></tr><tr><th scope="row">GR00T N1.6</th><td>76%</td><td>36%</td><td>8%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">ACP</th><td>72%</td><td>64%</td><td>44%</td><td>20%</td><td>20%</td></tr><tr><th scope="row">ForceVLA</th><td>84%</td><td>68%</td><td>36%</td><td>24%</td><td>24%</td></tr><tr><th scope="row">FWBC-GT</th><td>84%</td><td>84%</td><td>76%</td><td>60%</td><td>60%</td></tr><tr class="ours"><th scope="row">FWBC-VLA</th><td>88%</td><td>84%</td><td>76%</td><td>64%</td><td>64%</td></tr></tbody></table></div><h4>Door opening</h4><div class="table-shell" tabindex="0" role="region" aria-label="Door opening stage values"><table><caption class="sr-only">Door opening, all five stages, Table 2</caption><thead><tr><th scope="col">Method</th><th scope="col">S1<br>Approach</th><th scope="col">S2<br>Grasp</th><th scope="col">S3<br>Manipulate</th><th scope="col">S4<br>Push</th><th scope="col">S5<br>Cross</th></tr></thead><tbody><tr><th scope="row">OpenVLA</th><td>16%</td><td>8%</td><td>0%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">StarVLA</th><td>20%</td><td>12%</td><td>0%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">OpenPI 0.5</th><td>80%</td><td>40%</td><td>12%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">GR00T N1.6</th><td>76%</td><td>32%</td><td>8%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">ACP</th><td>72%</td><td>44%</td><td>12%</td><td>4%</td><td>4%</td></tr><tr><th scope="row">ForceVLA</th><td>76%</td><td>56%</td><td>24%</td><td>12%</td><td>12%</td></tr><tr><th scope="row">FWBC-GT</th><td>88%</td><td>84%</td><td>64%</td><td>48%</td><td>48%</td></tr><tr class="ours"><th scope="row">FWBC-VLA</th><td>92%</td><td>84%</td><td>64%</td><td>52%</td><td>52%</td></tr></tbody></table></div><!-- /stage-data-tables --></div></details>
+
         </div>
         <div class="result-panel final-results">
-          <div class="results-head"><div><p class="eyebrow">Task completion</p><h3>Final-stage success</h3></div><span>S5 · Leave / Cross</span></div>
-          <p class="chart-intro">The same methods, compared at the final stage of each task.</p>
+          <div class="results-head"><div><p class="eyebrow">Final-stage success</p><h3>Task completion</h3></div><span>S5 · Leave / Cross</span></div>
+          <p class="chart-intro">Success at S5 for the same eight methods. Each bar summarizes the original 25 rollouts.</p>
           <div class="chart-legend" aria-label="Methods shown in the bar chart"><!-- final-method-legend --><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#8495ad"/></svg>OpenVLA</span><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#ae7f9b"/></svg>StarVLA</span><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#d59038"/></svg>OpenPI 0.5</span><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#897db2"/></svg>GR00T N1.6</span><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#3b8a89"/></svg>ACP</span><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#6c91b6"/></svg>ForceVLA</span><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#34465e"/></svg>FWBC-GT</span><span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="#2674d9"/></svg>FWBC-VLA</span><!-- /final-method-legend --></div>
-          <figure class="chart-panel"><div class="chart-scroll" tabindex="0" role="region" aria-label="Final-stage success bar chart for whiteboard wiping and door opening"><img class="final-chart" src="assets/charts/final-stage-success.svg" loading="lazy" alt="Final-stage success across eight methods for two tasks. FWBC-VLA: 64% wiping and 52% door opening; FWBC-GT: 60% and 48%; ForceVLA: 24% and 12%; ACP: 20% and 4%; OpenPI 0.5: 12% and 0%; OpenVLA, StarVLA and GR00T N1.6: 0% on both."></div></figure>
-          <p class="table-note">Final-stage success rates from Table 2. Each bar summarizes 25 rollouts; the exact values for all stages are available in the table above.</p>
+          <div class="final-chart-grid">
+            <figure class="chart-panel"><h4>Whiteboard wiping</h4><div class="chart-scroll" tabindex="0" role="region" aria-label="Whiteboard wiping final-stage success bar chart"><img class="final-chart" src="assets/charts/wiping-final.svg" loading="lazy" alt="Whiteboard wiping final success: OpenVLA 0%, StarVLA 0%, OpenPI 0.5 12%, GR00T N1.6 0%, ACP 20%, ForceVLA 24%, FWBC-GT 60%, FWBC-VLA 64%."></div><figcaption>Leave · S5 of whiteboard wiping</figcaption></figure>
+            <figure class="chart-panel"><h4>Door opening</h4><div class="chart-scroll" tabindex="0" role="region" aria-label="Door opening final-stage success bar chart"><img class="final-chart" src="assets/charts/door-final.svg" loading="lazy" alt="Door opening final success: OpenVLA 0%, StarVLA 0%, OpenPI 0.5 0%, GR00T N1.6 0%, ACP 4%, ForceVLA 12%, FWBC-GT 48%, FWBC-VLA 52%."></div><figcaption>Cross · S5 of door opening</figcaption></figure>
+          </div>
         </div>
+
+        </div>
+        <p class="table-note">Table 2 · Each method uses one selected checkpoint, fixed across 25 rollouts per task. Rates are observed rollout proportions, not averages over training seeds.</p>
+        <details class="detail-panel stage-data"><summary>View all stage values from Table 2</summary><div class="detail-body"><!-- stage-data-tables --><h4>Whiteboard wiping</h4><div class="table-shell" tabindex="0" role="region" aria-label="Whiteboard wiping stage values"><table><caption class="sr-only">Whiteboard wiping, all five stages, Table 2</caption><thead><tr><th scope="col">Method</th><th scope="col">S1<br>Approach</th><th scope="col">S2<br>Pick</th><th scope="col">S3<br>Wiping</th><th scope="col">S4<br>Place</th><th scope="col">S5<br>Leave</th></tr></thead><tbody><tr><th scope="row">OpenVLA</th><td>60%</td><td>48%</td><td>4%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">StarVLA</th><td>64%</td><td>56%</td><td>12%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">OpenPI 0.5</th><td>80%</td><td>28%</td><td>20%</td><td>12%</td><td>12%</td></tr><tr><th scope="row">GR00T N1.6</th><td>76%</td><td>36%</td><td>8%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">ACP</th><td>72%</td><td>64%</td><td>44%</td><td>20%</td><td>20%</td></tr><tr><th scope="row">ForceVLA</th><td>84%</td><td>68%</td><td>36%</td><td>24%</td><td>24%</td></tr><tr><th scope="row">FWBC-GT</th><td>84%</td><td>84%</td><td>76%</td><td>60%</td><td>60%</td></tr><tr class="ours"><th scope="row">FWBC-VLA</th><td>88%</td><td>84%</td><td>76%</td><td>64%</td><td>64%</td></tr></tbody></table></div><h4>Door opening</h4><div class="table-shell" tabindex="0" role="region" aria-label="Door opening stage values"><table><caption class="sr-only">Door opening, all five stages, Table 2</caption><thead><tr><th scope="col">Method</th><th scope="col">S1<br>Approach</th><th scope="col">S2<br>Grasp</th><th scope="col">S3<br>Manipulate</th><th scope="col">S4<br>Push</th><th scope="col">S5<br>Cross</th></tr></thead><tbody><tr><th scope="row">OpenVLA</th><td>16%</td><td>8%</td><td>0%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">StarVLA</th><td>20%</td><td>12%</td><td>0%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">OpenPI 0.5</th><td>80%</td><td>40%</td><td>12%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">GR00T N1.6</th><td>76%</td><td>32%</td><td>8%</td><td>0%</td><td>0%</td></tr><tr><th scope="row">ACP</th><td>72%</td><td>44%</td><td>12%</td><td>4%</td><td>4%</td></tr><tr><th scope="row">ForceVLA</th><td>76%</td><td>56%</td><td>24%</td><td>12%</td><td>12%</td></tr><tr><th scope="row">FWBC-GT</th><td>88%</td><td>84%</td><td>64%</td><td>48%</td><td>48%</td></tr><tr class="ours"><th scope="row">FWBC-VLA</th><td>92%</td><td>84%</td><td>64%</td><td>52%</td><td>52%</td></tr></tbody></table></div><!-- /stage-data-tables --></div></details>
 
         <div class="result-panel ablation-results">
         <div class="results-head"><h3>Two complementary feedback pathways</h3><span>Contact-stage success (%)</span></div>
