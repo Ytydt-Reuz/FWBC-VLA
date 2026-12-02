@@ -121,9 +121,13 @@ section { padding-top: 106px; scroll-margin-top: 16px; }
 .menu-button { display: none; }
 .nav-cta { padding: 8px 17px; color: var(--accent); font-size: .83rem; font-weight: 700; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 10px; }
 .hero { max-width: 1020px; margin: 0 auto; padding: 42px 0 40px; text-align: center; }
-.acceptance-banner { display: inline-flex; align-items: center; justify-content: center; gap: 13px; margin-bottom: 28px; padding: 9px 22px; border: 1px solid color-mix(in srgb,var(--accent-bright) 32%,var(--line)); border-radius: 11px; background: color-mix(in srgb,var(--surface) 70%,var(--accent-soft)); box-shadow: 0 4px 18px -12px var(--accent); color: var(--accent); font-size: .9rem; line-height: 1.6; letter-spacing: .01em; }
-.acceptance-banner strong { font-weight: 800; }
-.celebration { font-family: 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif; font-size: 1.1rem; }
+/* A warm celebration accent above the cool-blue project identity. */
+.acceptance-banner { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%; margin-bottom: 30px; padding: 11px 26px; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(110deg,#fff5c9 0%,#ffe8d7 53%,#fce0ec 100%) padding-box, linear-gradient(115deg,#edc96f,#efb58b 48%,#eda6c3) border-box; box-shadow: 0 7px 24px -8px rgba(218,123,63,.35),inset 0 1px 0 rgba(255,255,255,.85); color: #814420; font-size: .92rem; font-weight: 500; line-height: 1.6; letter-spacing: .01em; }
+.acceptance-banner::before, .acceptance-banner::after { content: ""; position: absolute; pointer-events: none; width: 7px; height: 7px; background: #dca53c; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
+.acceptance-banner::before { left: 11px; top: 8px; }
+.acceptance-banner::after { right: 12px; bottom: 8px; width: 5px; height: 5px; background: #d980a2; }
+.acceptance-banner strong { color: #9b3c23; font-weight: 800; }
+.celebration { display: inline-block; font-family: 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif; font-size: 1.3rem; line-height: 1.2; transform: rotate(-8deg); }
 .brand { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 23px; }
 .brand img { width: 72px; height: 72px; object-fit: contain; }
 h1 { max-width: 950px; margin: 0 auto; font-size: clamp(2rem,3.9vw,3.12rem); line-height: 1.16; letter-spacing: -.045em; text-wrap: balance; }
@@ -311,8 +315,8 @@ code { font-family: inherit; }
   .theme-button, .menu-button { width: 33px; height: 33px; padding: 7px; }
   .nav-links { top: 60px; grid-template-columns: 1fr 1fr; }
   .hero { padding: 30px 0; }
-  .acceptance-banner { gap: 10px; padding: 9px 15px; font-size: .8rem; margin-bottom: 23px; }
-  .celebration { font-size: 1rem; }
+  .acceptance-banner { gap: 10px; padding: 10px 20px; font-size: .8rem; margin-bottom: 25px; }
+  .celebration { font-size: 1.18rem; }
   .brand { gap: 10px; margin-bottom: 19px; }
   .brand img { width: 54px; height: 54px; }
   h1 { font-size: clamp(1.87rem,7vw,2.6rem); line-height: 1.18; }
