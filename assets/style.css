@@ -220,7 +220,7 @@ sup { font-size: .7em; line-height: 0; color: var(--accent); margin-left: 2px; }
 .dataset-strip strong > span { color: var(--accent); font-size: 1rem; }
 .dataset-strip div > span { color: var(--muted); font-size: .8rem; }
 .results-comparison { margin-top: 38px; }
-.improvement-title { font-size: 1.35rem; line-height: 1.5; letter-spacing: -.02em; }
+.improvement-title { margin-bottom: 20px; font-size: 1.4rem; line-height: 1.5; letter-spacing: -.02em; }
 .improvement-title > span { color: var(--accent); white-space: nowrap; }
 .result-columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 38px; align-items: start; margin-top: 30px; }
 .result-panel { min-width: 0; background: var(--surface); }
