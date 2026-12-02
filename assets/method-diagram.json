@@ -1,7 +1,7 @@
 {
   "width": 3000,
   "height": 1056,
-  "image": "assets/framework.webp",
+  "image": "assets/framework.svg",
   "source": "paper/main.tex, Method: Sensorless Interaction Estimation; Causal Physical Interaction Representation; Interaction-Conditioned Action Generation; Whole-Body Compensation Generation. Geometry follows the submitted framework figure.",
   "nodes": [
     {
@@ -64,7 +64,7 @@
     {
       "id": "compensation",
       "group": "compensation",
-      "title": "Force-aware base support",
+      "title": "Force-Aware Base Compensation",
       "description": "Projected load, IMU feedback and nominal motion inform a bounded base-velocity correction.",
       "geometry": [
         {
@@ -944,7 +944,7 @@
       "id": "projected-to-bc",
       "from_id": "projection",
       "to_id": "body-load",
-      "title": "Projected load → base support",
+      "title": "Projected load → base compensation",
       "description": "The body-frame wrench proxy describes the transmitted manipulator load.",
       "geometry": [
         {
