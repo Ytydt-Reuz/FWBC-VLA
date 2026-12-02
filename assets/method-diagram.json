@@ -1,0 +1,1172 @@
+{
+  "width": 3000,
+  "height": 1056,
+  "image": "assets/framework.webp",
+  "source": "paper/main.tex, Method: Sensorless Interaction Estimation; Causal Physical Interaction Representation; Interaction-Conditioned Action Generation; Whole-Body Compensation Generation. Geometry follows the submitted framework figure.",
+  "nodes": [
+    {
+      "id": "observation",
+      "group": "observation",
+      "title": "Observation",
+      "description": "Images and instructions describe the task. Synchronized proprioception and measured joint torque provide the physical feedback used by HSR-Force.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 0,
+            "y": 0,
+            "width": 770,
+            "height": 1048,
+            "rx": 100
+          }
+        }
+      ],
+      "overview": true
+    },
+    {
+      "id": "estimator",
+      "group": "estimator",
+      "title": "HSR-Force interaction estimator",
+      "description": "Two free-motion torque experts and a fixed gate run at 200 Hz. Their residual supplies both a compact contact descriptor and directional load proxies.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 813,
+            "y": 0,
+            "width": 768,
+            "height": 1048,
+            "rx": 100
+          }
+        }
+      ],
+      "overview": true
+    },
+    {
+      "id": "vla",
+      "group": "vla",
+      "title": "Force-conditioned VLA",
+      "description": "A fine-tuned π₀.₅ policy combines visual-language context with force tokens in its action expert. It generates arm, gripper and nominal base actions at 15 Hz.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1627,
+            "y": 0,
+            "width": 853,
+            "height": 512,
+            "rx": 95
+          }
+        }
+      ],
+      "overview": true
+    },
+    {
+      "id": "compensation",
+      "group": "compensation",
+      "title": "Force-aware base support",
+      "description": "Task-relevant interaction cues qualify the compensation pathway. Projected load, IMU feedback and nominal motion inform a bounded base-velocity correction.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1627,
+            "y": 548,
+            "width": 853,
+            "height": 508,
+            "rx": 95
+          }
+        }
+      ],
+      "overview": true
+    },
+    {
+      "id": "wbc",
+      "group": "wbc",
+      "title": "Whole-body controller",
+      "description": "The WBC receives upper-body actions and the corrected base command. It remains responsible for balance regulation and low-level command tracking.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 2511,
+            "y": 0,
+            "width": 489,
+            "height": 1056,
+            "rx": 90
+          }
+        }
+      ],
+      "overview": true
+    },
+    {
+      "id": "semantic",
+      "group": "observation",
+      "title": "Task and visual context",
+      "description": "Images, instructions and robot state describe the intended task. Force tokens add physical feedback inside the action expert while retaining the visual-language pathway.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 459,
+            "y": 114,
+            "width": 268,
+            "height": 415,
+            "rx": 45
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "physical",
+      "group": "observation",
+      "title": "Physical observations",
+      "description": "Arm and base proprioception, IMU context and joint torque are synchronized for estimation. These measurements describe the robot’s physical response without a dedicated end-effector F/T sensor.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 112,
+            "y": 603,
+            "width": 453,
+            "height": 418,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "history-expert",
+      "group": "estimator",
+      "title": "History expert",
+      "description": "The history expert predicts free-motion torque from a causal torque-and-motion history. This temporal context suppresses prediction noise during free motion.",
+      "geometry": [
+        {
+          "tag": "polygon",
+          "attrs": {
+            "points": "873,140 1028,170 1028,274 873,305"
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "state-expert",
+      "group": "estimator",
+      "title": "State expert",
+      "description": "The state expert uses current arm, base, leg and IMU state without torque history. This reduces the risk of absorbing sustained contact into the free-motion prediction.",
+      "geometry": [
+        {
+          "tag": "polygon",
+          "attrs": {
+            "points": "873,428 1028,460 1028,563 873,593"
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "feature-fusion",
+      "group": "estimator",
+      "title": "Free-motion prediction",
+      "description": "The estimator uses both temporal and current-state information to predict free-motion torque. Its fixed residual gate determines the blend of the two experts.",
+      "geometry": [
+        {
+          "tag": "circle",
+          "attrs": {
+            "cx": 1079,
+            "cy": 317,
+            "r": 37
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "history-head",
+      "group": "estimator",
+      "title": "History prediction head",
+      "description": "An MLP maps the history pathway’s features to a free-motion torque estimate. This prediction is one of the two inputs to the fixed gate.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1127,
+            "y": 363,
+            "width": 118,
+            "height": 63,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "state-head",
+      "group": "estimator",
+      "title": "State prediction head",
+      "description": "An MLP maps current-state features to a free-motion torque estimate. The corresponding state residual also provides the fixed gate’s contact evidence.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1126,
+            "y": 477,
+            "width": 119,
+            "height": 64,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "fixed-gate",
+      "group": "estimator",
+      "title": "Fixed residual gate",
+      "description": "The gate blends the history and state free-motion torque predictions using the state-residual norm. It favors the history expert in free motion and the state expert during interaction.",
+      "geometry": [
+        {
+          "tag": "circle",
+          "attrs": {
+            "cx": 1185,
+            "cy": 635,
+            "r": 45
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "residual",
+      "group": "estimator",
+      "title": "Joint-space interaction residual",
+      "description": "Measured joint torque minus predicted free-motion torque yields a six-channel interaction residual. These channels retain directional information for the downstream projection.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 938,
+            "y": 712,
+            "width": 301,
+            "height": 110,
+            "rx": 12
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "force-proxy",
+      "group": "estimator",
+      "title": "Contact strength and trend",
+      "description": "The residual norm gives a scalar interaction-strength proxy, and its change captures loading or unloading. Together they form the two-channel contact descriptor.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1338,
+            "y": 724,
+            "width": 178,
+            "height": 118,
+            "rx": 18
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "contact-descriptor",
+      "group": "estimator",
+      "title": "Contact descriptor",
+      "description": "The descriptor pairs the current residual magnitude with its local temporal change. The same interaction representation supports policy conditioning and compensation qualification.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1344,
+            "y": 575,
+            "width": 170,
+            "height": 64,
+            "rx": 14
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "contact-history",
+      "group": "estimator",
+      "title": "Causal interaction history",
+      "description": "The VLA receives the latest 13 contact descriptors available before its query. At 200 Hz, they span 60 ms without using future measurements.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1338,
+            "y": 345,
+            "width": 207,
+            "height": 117,
+            "rx": 14
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "projection",
+      "group": "estimator",
+      "title": "Jacobian projection",
+      "description": "Damped least-squares Jacobian inversion maps the joint residual to an equivalent end-effector wrench proxy. Re-expression about the body origin includes the lever-arm moment and supplies relative-load and directional features.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1343,
+            "y": 861,
+            "width": 176,
+            "height": 148,
+            "rx": 22
+          }
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1029,
+            "y": 958,
+            "width": 301,
+            "height": 45,
+            "rx": 2
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "visual-context",
+      "group": "vla",
+      "title": "Visual-language observations",
+      "description": "The policy receives image and instruction context for the manipulation task. Physical interaction enters separately through the action expert’s force-token pathway.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1640,
+            "y": 78,
+            "width": 217,
+            "height": 240,
+            "rx": 6
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "pretrained-vla",
+      "group": "vla",
+      "title": "Pretrained VLA backbone",
+      "description": "The pretrained π₀.₅ backbone is fine-tuned on the target embodiment’s demonstrations. Its visual-language context supports the nominal task-level action generation.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1873,
+            "y": 75,
+            "width": 155,
+            "height": 242,
+            "rx": 27
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "normalization",
+      "group": "vla",
+      "title": "Interaction normalization",
+      "description": "Normalization prepares the short interaction history for temporal encoding. The resulting sequence is passed to the GRU at the action-expert width.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1732,
+            "y": 339,
+            "width": 65,
+            "height": 146,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "gru",
+      "group": "vla",
+      "title": "GRU temporal encoder",
+      "description": "The GRU encodes the short contact history into force tokens. It summarizes interaction dynamics rather than acting as a second action decoder.",
+      "geometry": [
+        {
+          "tag": "polygon",
+          "attrs": {
+            "points": "1893,339 2016,374 2016,450 1893,485"
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "force-tokens",
+      "group": "vla",
+      "title": "Force tokens",
+      "description": "Force tokens represent the recent physical interaction history. They supply keys and values for cross-attention with the action hidden states.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 2037,
+            "y": 366,
+            "width": 41,
+            "height": 90,
+            "rx": 6
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "action-expert",
+      "group": "vla",
+      "title": "Action expert and cross-attention",
+      "description": "Action hidden states query the force tokens through gated cross-attention. The conditioned action expert predicts arm, gripper and nominal base actions.",
+      "geometry": [
+        {
+          "tag": "polygon",
+          "attrs": {
+            "points": "2098,128 2273,183 2273,410 2098,462"
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "qualification",
+      "group": "compensation",
+      "title": "Interaction qualification",
+      "description": "Gripper state and the interaction descriptor provide task-relevance cues. These cues qualify when interaction should influence the compensation pathway.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1718,
+            "y": 575,
+            "width": 213,
+            "height": 84,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "imu",
+      "group": "compensation",
+      "title": "IMU and angular rate",
+      "description": "IMU orientation is compared with a recent free-motion orientation reference. Orientation deviation and angular rate describe the body’s response to interaction.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1718,
+            "y": 735,
+            "width": 213,
+            "height": 85,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "body-load",
+      "group": "compensation",
+      "title": "Projected body-load proxy",
+      "description": "The body-frame proxy describes interaction transmitted through the manipulator. It is derived from the arm residual rather than an independent chassis force measurement.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 1718,
+            "y": 889,
+            "width": 213,
+            "height": 85,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "compensator",
+      "group": "compensation",
+      "title": "Compensation generator",
+      "description": "An MLP combines projected body load, IMU feedback and the nominal base action. It proposes a correction to planar base velocity and yaw rate.",
+      "geometry": [
+        {
+          "tag": "polygon",
+          "attrs": {
+            "points": "2002,597 2139,641 2139,903 2002,944"
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "command-shaping",
+      "group": "compensation",
+      "title": "Bounded command shaping",
+      "description": "The correction is bounded and shaped with a deadband, filtering, slew-rate limits and command-headroom clipping. Invalid or stale physical signals suppress the residual.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 2175,
+            "y": 662,
+            "width": 123,
+            "height": 211,
+            "rx": 0
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "command-sum",
+      "group": "compensation",
+      "title": "Nominal action plus correction",
+      "description": "The bounded residual is added to the nominal base-velocity command. The resulting command is then sent to the WBC for execution.",
+      "geometry": [
+        {
+          "tag": "circle",
+          "attrs": {
+            "cx": 2391,
+            "cy": 773,
+            "r": 38
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "upper-body",
+      "group": "wbc",
+      "title": "Arm and gripper execution",
+      "description": "The VLA’s upper-body actions specify arm and gripper motion. These task-level commands are executed alongside whole-body balance and base tracking.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 2731,
+            "y": 134,
+            "width": 149,
+            "height": 174,
+            "rx": 5
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "base-tracking",
+      "group": "wbc",
+      "title": "Base tracking and balance",
+      "description": "The corrected body action reaches the low-level control policy. The WBC regulates balance while tracking the requested motion.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 2755,
+            "y": 802,
+            "width": 235,
+            "height": 227,
+            "rx": 7
+          }
+        }
+      ],
+      "overview": false
+    },
+    {
+      "id": "scene",
+      "group": "observation",
+      "title": "Contact-rich task scene",
+      "description": "Whiteboard wiping and door opening couple manipulation with body motion. Contact at the end effector can transmit load and disturbance to the wheeled-legged base.",
+      "geometry": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 34,
+            "y": 86,
+            "width": 357,
+            "height": 491,
+            "rx": 8
+          }
+        }
+      ],
+      "overview": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "history-input",
+      "from_id": "physical",
+      "to_id": "history-expert",
+      "title": "Physical state → history expert",
+      "description": "Synchronized physical observations form the causal history input. The history expert uses this context to predict free-motion torque.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M565 738H787V209H873",
+            "fill": "none",
+            "stroke-width": 24,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "state-input",
+      "from_id": "physical",
+      "to_id": "state-expert",
+      "title": "Physical state → state expert",
+      "description": "Current arm, base, leg and IMU state feed the state expert. Torque history is excluded from this expert’s input.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M565 738H787V508H873",
+            "fill": "none",
+            "stroke-width": 24,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-to-fusion",
+      "from_id": "history-expert",
+      "to_id": "feature-fusion",
+      "title": "History features → prediction",
+      "description": "The history pathway supplies temporal features for free-motion prediction. These features help distinguish ordinary motion from interaction.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1028 223H1079V280",
+            "fill": "none",
+            "stroke-width": 24,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "state-to-fusion",
+      "from_id": "state-expert",
+      "to_id": "feature-fusion",
+      "title": "State features → prediction",
+      "description": "Current-state features complement the temporal pathway. They preserve sensitivity when contact remains sustained.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1028 508H1079V354",
+            "fill": "none",
+            "stroke-width": 24,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fusion-to-head",
+      "from_id": "feature-fusion",
+      "to_id": "history-head",
+      "title": "Features → torque prediction",
+      "description": "The prediction head maps the available features to free-motion torque. The resulting estimate contributes to gated residual estimation.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1116 316H1186V363",
+            "fill": "none",
+            "stroke-width": 24,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "state-to-head",
+      "from_id": "state-expert",
+      "to_id": "state-head",
+      "title": "State features → torque prediction",
+      "description": "The state prediction head estimates free-motion torque from current-state features. Its output also supports state-residual contact evidence.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1028 508H1126",
+            "fill": "none",
+            "stroke-width": 24,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "history-to-gate",
+      "from_id": "history-head",
+      "to_id": "fixed-gate",
+      "title": "History estimate → fixed gate",
+      "description": "The history torque prediction enters the fixed blend. Its low-noise estimate is favored during free motion.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1245 394H1271V635H1233",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "state-to-gate",
+      "from_id": "state-head",
+      "to_id": "fixed-gate",
+      "title": "State estimate → fixed gate",
+      "description": "The state torque prediction enters the same fixed blend. The state-residual norm determines how strongly this expert is selected.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1185 541V590",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gate-to-residual",
+      "from_id": "fixed-gate",
+      "to_id": "residual",
+      "title": "Free-motion estimate → subtraction",
+      "description": "The blended estimate represents the torque expected from free motion. Subtracting it from measured torque produces the interaction residual.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1140 636H991V712",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "measured-torque",
+      "from_id": "physical",
+      "to_id": "residual",
+      "title": "Measured torque → residual",
+      "description": "The robot supplies measured arm-joint torque to the subtraction step. Removing predicted free-motion torque exposes the interaction residual.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M565 968H889V765H938",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "residual-to-proxy",
+      "from_id": "residual",
+      "to_id": "force-proxy",
+      "title": "Residual → magnitude and trend",
+      "description": "The residual norm becomes the interaction-strength proxy. Its frame-to-frame difference captures whether loading is increasing or decreasing.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1244 766H1334",
+            "fill": "none",
+            "stroke-width": 50,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "residual-to-projection",
+      "from_id": "residual",
+      "to_id": "projection",
+      "title": "Residual → directional projection",
+      "description": "All six joint-residual channels are retained for Jacobian projection. The resulting wrench proxies provide directional and relative-load features.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1183 840V920Q1183 942 1205 942H1334",
+            "fill": "none",
+            "stroke-width": 52,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proxy-to-descriptor",
+      "from_id": "force-proxy",
+      "to_id": "contact-descriptor",
+      "title": "Strength and trend → descriptor",
+      "description": "Magnitude and temporal change are paired into a compact descriptor. This shared representation feeds both feedback pathways.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1383 716V647 M1458 716V647",
+            "fill": "none",
+            "stroke-width": 48,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "descriptor-to-history",
+      "from_id": "contact-descriptor",
+      "to_id": "contact-history",
+      "title": "Descriptor → causal history",
+      "description": "Recent descriptors are collected into a short history. Only samples no later than the current policy query are used.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1458 563V469",
+            "fill": "none",
+            "stroke-width": 50,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "descriptor-to-vla",
+      "from_id": "contact-history",
+      "to_id": "normalization",
+      "title": "Interaction history → VLA",
+      "description": "The latest 13 causal contact descriptors enter the normalization and temporal-encoding pathway. Their force tokens condition the VLA action expert.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1553 410H1715",
+            "fill": "none",
+            "stroke-width": 54,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "normalization-to-gru",
+      "from_id": "normalization",
+      "to_id": "gru",
+      "title": "Normalized history → GRU",
+      "description": "The normalized sequence is encoded by the GRU. The output carries short-term interaction dynamics into force tokens.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1797 410H1893",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "descriptor-to-bc",
+      "from_id": "contact-descriptor",
+      "to_id": "qualification",
+      "title": "Contact descriptor → qualification",
+      "description": "The compensation branch receives the same interaction descriptor. Together with gripper state, it provides cues for task-relevant interaction.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1526 611H1716",
+            "fill": "none",
+            "stroke-width": 52,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "projected-to-bc",
+      "from_id": "projection",
+      "to_id": "body-load",
+      "title": "Projected load → base support",
+      "description": "The body-frame wrench proxy describes the transmitted manipulator load. This directional input complements the body’s inertial response.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1526 932H1716",
+            "fill": "none",
+            "stroke-width": 52,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qualification-to-generator",
+      "from_id": "qualification",
+      "to_id": "compensator",
+      "title": "Qualified interaction → compensation",
+      "description": "Task-relevance cues qualify the interaction pathway. The generator proposes a base correction using load, IMU and nominal-action context.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1931 615H2002",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "imu-to-generator",
+      "from_id": "imu",
+      "to_id": "compensator",
+      "title": "IMU feedback → compensation",
+      "description": "Orientation deviation and angular rate describe body motion. The generator combines them with projected load and nominal action.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1931 773H2002",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "load-to-generator",
+      "from_id": "body-load",
+      "to_id": "compensator",
+      "title": "Body load → compensation",
+      "description": "The projected load provides directional and relative-load context. It is considered jointly with IMU feedback and nominal motion.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M1931 928H2002",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "generator-to-shaping",
+      "from_id": "compensator",
+      "to_id": "command-shaping",
+      "title": "Proposed correction → command shaping",
+      "description": "The MLP proposes planar-velocity and yaw-rate corrections. Bounded shaping constrains this residual before it is added to the nominal command.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M2139 773H2175",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shaping-to-sum",
+      "from_id": "command-shaping",
+      "to_id": "command-sum",
+      "title": "Bounded correction → command sum",
+      "description": "The bounded residual adjusts the nominal base action. The sum is the command passed to the downstream WBC.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M2298 773H2353",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nominal-to-sum",
+      "from_id": "action-expert",
+      "to_id": "command-sum",
+      "title": "Nominal base action → command sum",
+      "description": "The VLA supplies the nominal base-motion command. The compensation residual is added to this command before execution.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M2273 378H2391V734",
+            "fill": "none",
+            "stroke-width": 25,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arm-to-wbc",
+      "from_id": "action-expert",
+      "to_id": "upper-body",
+      "title": "Arm action → whole-body control",
+      "description": "The action expert sends the arm component of its predicted action. The low-level controller tracks this command alongside whole-body balance.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M2273 192H2708",
+            "fill": "none",
+            "stroke-width": 30,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gripper-to-wbc",
+      "from_id": "action-expert",
+      "to_id": "upper-body",
+      "title": "Gripper action → execution",
+      "description": "The action expert also specifies the gripper action. Gripper state provides task context for interaction qualification.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M2273 257H2708",
+            "fill": "none",
+            "stroke-width": 30,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "base-to-wbc",
+      "from_id": "command-sum",
+      "to_id": "base-tracking",
+      "title": "Corrected base action → WBC",
+      "description": "Nominal motion and bounded compensation form the executed base command. The WBC tracks this command while maintaining balance.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M2429 773H2594V934H2737",
+            "fill": "none",
+            "stroke-width": 30,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-to-semantic",
+      "from_id": "scene",
+      "to_id": "semantic",
+      "title": "Task scene → semantic observations",
+      "description": "Images and instructions establish the task context. The policy uses this context together with robot state and interaction feedback.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M307 355H448",
+            "fill": "none",
+            "stroke-width": 48,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-to-physical",
+      "from_id": "scene",
+      "to_id": "physical",
+      "title": "Robot interaction → physical measurements",
+      "description": "Contact and body motion appear in synchronized proprioceptive and torque signals. HSR-Force uses these measurements to extract interaction cues.",
+      "geometry": [
+        {
+          "tag": "path",
+          "attrs": {
+            "d": "M245 528V598",
+            "fill": "none",
+            "stroke-width": 56,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -190,7 +190,10 @@
       <section id="method" aria-labelledby="method-title">
         <div class="section-head"><div><p class="eyebrow">02 / Method</p><h2 id="method-title">A force-aware bridge from VLA to WBC</h2></div><a class="text-link" href="https://arxiv.org/abs/2609.03889" target="_blank" rel="noopener">Read the paper</a></div>
         <p class="lede">One sensorless interaction estimate supports force-conditioned task actions and compensation for the load transmitted to the robot body.</p>
-        <figure class="media-frame figure-panel"><img src="assets/framework.webp" loading="lazy" alt="FWBC-VLA framework: HSR-Force feeds force tokens to VLA and projected load to whole-body compensation"><figcaption>The VLA generates nominal actions; the compensation branch adds bounded base corrections before WBC execution.</figcaption></figure>
+        <figure class="method-viewer" id="method-diagram">
+          <div class="method-scroll" role="region" aria-label="Interactive Method diagram" tabindex="0"><div class="method-canvas"><img class="method-base" src="assets/framework.webp" width="3000" height="1056" loading="lazy" alt="FWBC-VLA framework: HSR-Force feeds force tokens to VLA and projected load to whole-body compensation"></div></div>
+          <figcaption class="method-note"><strong id="method-selection-title">Two paths, one interaction estimate</strong><p id="method-description" aria-live="polite">HSR-Force supplies interaction history to the VLA and projected load to base compensation. The VLA’s nominal actions and bounded base corrections are executed through whole-body control.</p><span class="method-hint"><span class="method-hint-pointer">Hover a module or arrow to explore. Click to keep a selection; Esc to reset.</span><span class="method-hint-touch">Swipe to explore the diagram. Tap a module or arrow for details; tap again to reset.</span></span></figcaption>
+        </figure>
         <div class="method-grid">
           <article class="method-card"><span class="method-tag"><span>01</span> Perception</span><h3>HSR-Force</h3><p>State and history experts predict free-motion torque. A fixed residual gate combines them to extract contact strength, temporal change, and joint-space load cues at 200 Hz.</p></article>
           <article class="method-card"><span class="method-tag"><span>02</span> Action</span><h3>Force-conditioned VLA</h3><p>Short interaction histories become force tokens in the action expert, allowing manipulation actions to respond to contact onset, sustained loading, and release.</p></article>
@@ -279,5 +282,6 @@
     </main>
     <script src="assets/script.js"></script>
     <script src="assets/charts.js"></script>
+    <script src="assets/method.js"></script>
   </body>
 </html>
