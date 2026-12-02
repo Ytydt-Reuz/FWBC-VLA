@@ -68,6 +68,30 @@
         menuButton.focus();
       }
     });
+
+    const sectionLinks = Array.from(navLinks.querySelectorAll('a[href^="#"]'))
+      .map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+      .filter(({ section }) => section);
+    let updatePending = false;
+    const updateCurrentSection = () => {
+      let active = null;
+      sectionLinks.forEach(({ link, section }) => {
+        if (section.getBoundingClientRect().top <= 180) active = link;
+      });
+      sectionLinks.forEach(({ link }) => {
+        if (link === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      updatePending = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!updatePending) {
+        updatePending = true;
+        window.requestAnimationFrame(updateCurrentSection);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateCurrentSection);
+    updateCurrentSection();
   }
 
   const copyButton = document.getElementById("copy-bibtex");
