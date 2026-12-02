@@ -170,13 +170,6 @@ sup { font-size: .7em; line-height: 0; color: var(--accent); margin-left: 2px; }
 .stat strong { font-family: var(--display); line-height: 1.1; font-size: clamp(2.5rem,3.8vw,3.3rem); font-weight: 700; letter-spacing: -.045em; color: #be5737; white-space: nowrap; }
 .stat strong span { font-size: .55em; color: inherit; letter-spacing: -.02em; }
 .stat p { color: var(--muted); font-size: .79rem; line-height: 1.6; }
-.stat-details { min-width: 0; }
-.gain-badge { display: inline-flex; align-items: center; gap: 6px; flex: none; width: fit-content; padding: 7px 11px; border-radius: 9px; background: #e4f5ed; color: #176747; font-family: var(--display); font-size: 1.15rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
-.gain-badge svg { width: 18px; height: 18px; }
-.gain-badge-small { margin-top: 10px; padding: 5px 8px; border-radius: 7px; font-size: .84rem; }
-.gain-badge-small svg { width: 14px; height: 14px; }
-.gain-context { display: block; margin-top: 5px; color: var(--muted); font-size: .64rem; line-height: 1.6; }
-:root[data-theme="dark"] .gain-badge { background: #173d32; color: #9ee3bf; }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
 .eyebrow { color: var(--accent); font-family: var(--mono); font-size: .74rem; font-weight: 500; margin-bottom: 12px; letter-spacing: .035em; }
 .lede { color: var(--muted); font-size: 1rem; line-height: 1.85; max-width: 820px; margin-bottom: 28px; }
@@ -227,9 +220,8 @@ sup { font-size: .7em; line-height: 0; color: var(--accent); margin-left: 2px; }
 .dataset-strip strong > span { color: var(--accent); font-size: 1rem; }
 .dataset-strip div > span { color: var(--muted); font-size: .8rem; }
 .results-comparison { margin-top: 38px; }
-.improvement-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 38px; }
-.improvement-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; font-size: 1.15rem; letter-spacing: -.02em; }
-.improvement-caption { max-width: 940px; margin-top: 16px; color: var(--muted); font-size: .77rem; line-height: 1.8; }
+.improvement-title { font-size: 1.35rem; line-height: 1.5; letter-spacing: -.02em; }
+.improvement-title > span { color: var(--accent); white-space: nowrap; }
 .result-columns { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 38px; align-items: start; margin-top: 30px; }
 .result-panel { min-width: 0; background: var(--surface); }
 .task-results-title { margin-bottom: 28px; font-size: 1.5rem; color: var(--head); }
@@ -351,7 +343,6 @@ code { font-family: inherit; }
   .stat strong { min-width: 115px; }
   .stat strong { font-size: 2.2rem; }
   .stat p { font-size: .75rem; }
-  .gain-context { font-size: .63rem; }
   section { padding-top: 72px; }
   .section-head { align-items: flex-start; flex-wrap: wrap; gap: 12px; }
   h2 { font-size: 1.9rem; line-height: 1.2; }
@@ -374,9 +365,7 @@ code { font-family: inherit; }
   .dataset-strip > div:last-child { grid-column: 1 / -1; }
   .dataset-strip strong { font-size: 1.65rem; }
   .result-columns { gap: 40px; margin-top: 28px; }
-  .improvement-summary { grid-template-columns: 1fr; gap: 15px; }
-  .improvement-title { font-size: 1.05rem; gap: 10px; }
-  .improvement-caption { font-size: .73rem; }
+  .improvement-title { font-size: 1.1rem; }
   .results-head { display: block; }
   .results-head h3 { font-size: 1.33rem; }
   .results-head > span { display: block; margin-top: 10px; font-size: .68rem; }
