@@ -1131,84 +1131,84 @@ L 740.304 257.04
 " style="fill: none; stroke: #c4d5e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 131.289197 257.04
-L 155.221736 257.04
-L 155.221736 257.04
-L 131.289197 257.04
+    <path d="M 145.203464 257.04
+L 169.136003 257.04
+L 169.136003 257.04
+L 145.203464 257.04
 z
 " clip-path="url(#p028a06f777)" style="fill: #8495ad; stroke: #8495ad; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
-    <path d="M 447.522531 257.04
-L 471.455069 257.04
-L 471.455069 257.04
-L 447.522531 257.04
+    <path d="M 461.436797 257.04
+L 485.369336 257.04
+L 485.369336 257.04
+L 461.436797 257.04
 z
 " clip-path="url(#p028a06f777)" style="fill: #8495ad; stroke: #8495ad; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_10">
     <!-- 0% -->
-    <g style="fill: #405773" transform="translate(135.578045 249.775714)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(149.492311 249.775714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
    <g id="text_11">
     <!-- 0% -->
-    <g style="fill: #405773" transform="translate(451.811378 249.775714)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(465.725645 249.775714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
    <g id="patch_6">
-    <path d="M 159.117731 257.04
-L 183.050269 257.04
-L 183.050269 257.04
-L 159.117731 257.04
+    <path d="M 173.031997 257.04
+L 196.964536 257.04
+L 196.964536 257.04
+L 173.031997 257.04
 z
 " clip-path="url(#p028a06f777)" style="fill: #ae7f9b; stroke: #ae7f9b; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
-    <path d="M 475.351064 257.04
-L 499.283603 257.04
-L 499.283603 257.04
-L 475.351064 257.04
+    <path d="M 489.265331 257.04
+L 513.197869 257.04
+L 513.197869 257.04
+L 489.265331 257.04
 z
 " clip-path="url(#p028a06f777)" style="fill: #ae7f9b; stroke: #ae7f9b; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_12">
     <!-- 0% -->
-    <g style="fill: #405773" transform="translate(163.406578 249.775714)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(177.320845 249.775714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
    <g id="text_13">
     <!-- 0% -->
-    <g style="fill: #405773" transform="translate(479.639911 249.775714)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(493.554178 249.775714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
    <g id="patch_8">
-    <path d="M 186.946264 257.04
-L 210.878803 257.04
-L 210.878803 230.811429
-L 186.946264 230.811429
+    <path d="M 200.860531 257.04
+L 224.793069 257.04
+L 224.793069 230.811429
+L 200.860531 230.811429
 z
 " clip-path="url(#p028a06f777)" style="fill: #d59038; stroke: #d59038; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
-    <path d="M 503.179597 257.04
-L 527.112136 257.04
-L 527.112136 257.04
-L 503.179597 257.04
+    <path d="M 517.093864 257.04
+L 541.026403 257.04
+L 541.026403 257.04
+L 517.093864 257.04
 z
 " clip-path="url(#p028a06f777)" style="fill: #d59038; stroke: #d59038; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_14">
     <!-- 12% -->
-    <g style="fill: #405773" transform="translate(190.160033 223.547143)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(204.0743 223.547143)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-31"/>
      <use xlink:href="#PlusJakartaSans-Regular-32" x="37.099991"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="97.099976"/>
@@ -1216,60 +1216,60 @@ z
    </g>
    <g id="text_15">
     <!-- 0% -->
-    <g style="fill: #405773" transform="translate(507.468445 249.775714)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(521.382711 249.775714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
    <g id="patch_10">
-    <path d="M 214.774797 257.04
-L 238.707336 257.04
-L 238.707336 257.04
-L 214.774797 257.04
+    <path d="M 228.689064 257.04
+L 252.621603 257.04
+L 252.621603 257.04
+L 228.689064 257.04
 z
 " clip-path="url(#p028a06f777)" style="fill: #897db2; stroke: #897db2; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
-    <path d="M 531.008131 257.04
-L 554.940669 257.04
-L 554.940669 257.04
-L 531.008131 257.04
+    <path d="M 544.922397 257.04
+L 568.854936 257.04
+L 568.854936 257.04
+L 544.922397 257.04
 z
 " clip-path="url(#p028a06f777)" style="fill: #897db2; stroke: #897db2; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_16">
     <!-- 0% -->
-    <g style="fill: #405773" transform="translate(219.063645 249.775714)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(232.977911 249.775714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
    <g id="text_17">
     <!-- 0% -->
-    <g style="fill: #405773" transform="translate(535.296978 249.775714)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(549.211245 249.775714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
    <g id="patch_12">
-    <path d="M 242.603331 257.04
-L 266.535869 257.04
-L 266.535869 213.325714
-L 242.603331 213.325714
+    <path d="M 256.517597 257.04
+L 280.450136 257.04
+L 280.450136 213.325714
+L 256.517597 213.325714
 z
 " clip-path="url(#p028a06f777)" style="fill: #3b8a89; stroke: #3b8a89; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
-    <path d="M 558.836664 257.04
-L 582.769203 257.04
-L 582.769203 248.297143
-L 558.836664 248.297143
+    <path d="M 572.750931 257.04
+L 596.683469 257.04
+L 596.683469 248.297143
+L 572.750931 248.297143
 z
 " clip-path="url(#p028a06f777)" style="fill: #3b8a89; stroke: #3b8a89; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_18">
     <!-- 20% -->
-    <g style="fill: #405773" transform="translate(244.192178 206.061429)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(258.106445 206.061429)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-32"/>
      <use xlink:href="#PlusJakartaSans-Regular-30" x="59.999985"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="133.199966"/>
@@ -1277,30 +1277,30 @@ z
    </g>
    <g id="text_19">
     <!-- 4% -->
-    <g style="fill: #405773" transform="translate(563.584652 241.032857)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(577.498919 241.032857)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-34"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="62.999985"/>
     </g>
    </g>
    <g id="patch_14">
-    <path d="M 270.431864 257.04
-L 294.364403 257.04
-L 294.364403 204.582857
-L 270.431864 204.582857
+    <path d="M 284.346131 257.04
+L 308.278669 257.04
+L 308.278669 204.582857
+L 284.346131 204.582857
 z
 " clip-path="url(#p028a06f777)" style="fill: #6c91b6; stroke: #6c91b6; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
-    <path d="M 586.665197 257.04
-L 610.597736 257.04
-L 610.597736 230.811429
-L 586.665197 230.811429
+    <path d="M 600.579464 257.04
+L 624.512003 257.04
+L 624.512003 230.811429
+L 600.579464 230.811429
 z
 " clip-path="url(#p028a06f777)" style="fill: #6c91b6; stroke: #6c91b6; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_20">
     <!-- 24% -->
-    <g style="fill: #405773" transform="translate(272.479852 197.318571)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(286.394119 197.318571)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-32"/>
      <use xlink:href="#PlusJakartaSans-Regular-34" x="59.999985"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="122.999969"/>
@@ -1308,63 +1308,31 @@ z
    </g>
    <g id="text_21">
     <!-- 12% -->
-    <g style="fill: #405773" transform="translate(589.878967 223.547143)scale(0.09 -0.09)">
+    <g style="fill: #405773" transform="translate(603.793233 223.547143)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-31"/>
      <use xlink:href="#PlusJakartaSans-Regular-32" x="37.099991"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="97.099976"/>
     </g>
    </g>
    <g id="patch_16">
-    <path d="M 298.260397 257.04
-L 322.192936 257.04
-L 322.192936 125.897143
-L 298.260397 125.897143
+    <path d="M 312.174664 257.04
+L 336.107203 257.04
+L 336.107203 117.154286
+L 312.174664 117.154286
 z
-" clip-path="url(#p028a06f777)" style="fill: url(#hbe5d39fce4); stroke: #f6f9fc; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p028a06f777)" style="fill: #2674d9; stroke: #2674d9; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
-    <path d="M 614.493731 257.04
-L 638.426269 257.04
-L 638.426269 152.125714
-L 614.493731 152.125714
+    <path d="M 628.407997 257.04
+L 652.340536 257.04
+L 652.340536 143.382857
+L 628.407997 143.382857
 z
-" clip-path="url(#p028a06f777)" style="fill: url(#hbe5d39fce4); stroke: #f6f9fc; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p028a06f777)" style="fill: #2674d9; stroke: #2674d9; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="text_22">
-    <!-- 60% -->
-    <g style="fill: #405773" transform="translate(299.862604 118.632857)scale(0.09 -0.09)">
-     <use xlink:href="#PlusJakartaSans-Regular-36"/>
-     <use xlink:href="#PlusJakartaSans-Regular-30" x="59.699997"/>
-     <use xlink:href="#PlusJakartaSans-Regular-25" x="132.899979"/>
-    </g>
-   </g>
-   <g id="text_23">
-    <!-- 48% -->
-    <g style="fill: #405773" transform="translate(616.415859 144.861429)scale(0.09 -0.09)">
-     <use xlink:href="#PlusJakartaSans-Regular-34"/>
-     <use xlink:href="#PlusJakartaSans-Regular-38" x="62.999985"/>
-     <use xlink:href="#PlusJakartaSans-Regular-25" x="125.799973"/>
-    </g>
-   </g>
-   <g id="patch_18">
-    <path d="M 326.088931 257.04
-L 350.021469 257.04
-L 350.021469 117.154286
-L 326.088931 117.154286
-z
-" clip-path="url(#p028a06f777)" style="fill: #2674d9; stroke: #2674d9; stroke-width: 0.5; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_19">
-    <path d="M 642.322264 257.04
-L 666.254803 257.04
-L 666.254803 143.382857
-L 642.322264 143.382857
-z
-" clip-path="url(#p028a06f777)" style="fill: #2674d9; stroke: #2674d9; stroke-width: 0.5; stroke-linejoin: miter"/>
-   </g>
-   <g id="text_24">
     <!-- 64% -->
-    <g style="fill: #2674d9" transform="translate(327.845122 109.89)scale(0.09 -0.09)">
+    <g style="fill: #2674d9" transform="translate(313.930855 109.89)scale(0.09 -0.09)">
      <defs>
       <path id="PlusJakartaSans-SemiBold-36" d="M 1926 -77
 Q 1459 -77 1094 128
@@ -1492,9 +1460,9 @@ z
      <use xlink:href="#PlusJakartaSans-SemiBold-25" x="124.699982"/>
     </g>
    </g>
-   <g id="text_25">
+   <g id="text_23">
     <!-- 52% -->
-    <g style="fill: #2674d9" transform="translate(644.231033 136.118571)scale(0.09 -0.09)">
+    <g style="fill: #2674d9" transform="translate(630.316767 136.118571)scale(0.09 -0.09)">
      <defs>
       <path id="PlusJakartaSans-SemiBold-35" d="M 1914 -77
 Q 1536 -77 1203 60
@@ -1567,49 +1535,5 @@ z
   <clipPath id="p028a06f777">
    <rect x="57.24" y="27.54" width="683.064" height="229.5"/>
   </clipPath>
- </defs>
- <defs>
-  <pattern id="hbe5d39fce4" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
-   <rect x="0" y="0" width="73" height="73" fill="#34465e"/>
-   <path d="M -36 36
-L 36 -36
-M -32 40
-L 40 -32
-M -28 44
-L 44 -28
-M -24 48
-L 48 -24
-M -20 52
-L 52 -20
-M -16 56
-L 56 -16
-M -12 60
-L 60 -12
-M -8 64
-L 64 -8
-M -4 68
-L 68 -4
-M 0 72
-L 72 0
-M 4 76
-L 76 4
-M 8 80
-L 80 8
-M 12 84
-L 84 12
-M 16 88
-L 88 16
-M 20 92
-L 92 20
-M 24 96
-L 96 24
-M 28 100
-L 100 28
-M 32 104
-L 104 32
-M 36 108
-L 108 36
-" style="fill: #f6f9fc; stroke: #f6f9fc; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
-  </pattern>
  </defs>
 </svg>

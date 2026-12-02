@@ -26,6 +26,7 @@ DATA = {
          'rates': [[16,8,0,0,0], [20,12,0,0,0], [80,40,12,0,0], [76,32,8,0,0], [72,44,12,4,4], [76,56,24,12,12], [88,84,64,48,48], [92,84,64,52,52]]}
     ]
 }
+PLOT_INDICES = [i for i, method in enumerate(DATA['methods']) if method != 'FWBC-GT']
 COLORS = ['#8495ad', '#ae7f9b', '#d59038', '#897db2', '#3b8a89', '#6c91b6', '#34465e', '#2674d9']
 MARKERS = ['x', '+', '^', 'v', 's', 'd', 'D', 'o']
 STYLES = [':', '--', '-.', ':', '--', '-.', '--', '-']
@@ -72,7 +73,7 @@ def save(fig, name):
     fig.savefig(OUT / (name+'.svg'), facecolor=BG, metadata={'Date': None, 'Creator': 'FWBC-VLA; manuscript Table 2'})
     svg = OUT / (name+'.svg')
     svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
-    preview = ROOT.parent / 'artifacts/homepage-white-20261202'
+    preview = ROOT.parent / 'artifacts/homepage-task-results-20261202'
     preview.mkdir(parents=True, exist_ok=True)
     fig.savefig(preview / (name+'.png'), dpi=180, facecolor=BG)
     plt.close(fig)
@@ -86,7 +87,8 @@ def render():
     for task in DATA['tasks']:
         fig = plt.figure(figsize=(5.7, 3.75), facecolor=BG)
         ax = base_axes(fig, [.12, .18, .83, .73]); ax.set_xlim(-.12, 4.18)
-        for i, (method, rates) in enumerate(zip(DATA['methods'], task['rates'])):
+        for i in PLOT_INDICES:
+            method, rates = DATA['methods'][i], task['rates'][i]
             ax.plot(range(5), rates, color=COLORS[i], linestyle=STYLES[i], marker=MARKERS[i],
                     markersize=5.5 if i==7 else 4.4, linewidth=2.7 if i==7 else 1.3,
                     markeredgewidth=1.2, markerfacecolor=BG if i<7 else COLORS[i],
@@ -97,26 +99,22 @@ def render():
         save(fig, task['id']+'-stages')
         fig = plt.figure(figsize=(5.7, 3.75), facecolor=BG)
         ax = base_axes(fig, [.12, .18, .83, .73])
-        ax.set_xlim(-.65, 7.65)
+        ax.set_xlim(-.65, len(PLOT_INDICES)-.35)
         labels = ['Open\nVLA', 'Star\nVLA', 'OpenPI\n0.5', 'GR00T\nN1.6', 'ACP', 'Force\nVLA', 'FWBC\nGT', 'FWBC\nVLA']
-        for i, rates in enumerate(task['rates']):
-            value = rates[-1]
-            bar = ax.bar(i, value, width=.65, color=COLORS[i], zorder=3)
-            if i == 6:
-                bar[0].set_hatch('///'); bar[0].set_edgecolor('#ffffff')
-            ax.text(i, value+2.5, f'{value}%', ha='center', va='bottom', fontsize=9,
+        for position, i in enumerate(PLOT_INDICES):
+            value = task['rates'][i][-1]
+            ax.bar(position, value, width=.65, color=COLORS[i], zorder=3)
+            ax.text(position, value+2.5, f'{value}%', ha='center', va='bottom', fontsize=9,
                     color=COLORS[i] if i==7 else INK, fontweight=600 if i==7 else 400)
-        ax.set_xticks(range(8)); ax.set_xticklabels(labels, fontsize=7.6)
+        ax.set_xticks(range(len(PLOT_INDICES))); ax.set_xticklabels([labels[i] for i in PLOT_INDICES], fontsize=7.6)
         save(fig, task['id']+'-final')
     fig = plt.figure(figsize=(10.6, 4.25), facecolor=BG)
     ax = base_axes(fig, [.075, .16, .895, .75]); ax.set_xlim(-.58, 1.58)
     x = np.arange(2); width = .088
-    for i, method in enumerate(DATA['methods']):
-        positions = x + (i-3.5)*width
+    for position, i in enumerate(PLOT_INDICES):
+        positions = x + (position-(len(PLOT_INDICES)-1)/2)*width
         vals = [task['rates'][i][-1] for task in DATA['tasks']]
         bars = ax.bar(positions, vals, width=width*.86, color=COLORS[i], zorder=3, edgecolor=COLORS[i], linewidth=.5)
-        if i==6:
-            for bar in bars: bar.set_hatch('///'); bar.set_edgecolor('#f6f9fc')
         for pos,val in zip(positions, vals):
             ax.text(pos,val+2.5,f'{val}%',ha='center',va='bottom',fontsize=9,color=COLORS[i] if i==7 else INK,fontweight=600 if i==7 else 400)
     ax.set_xticks(x);ax.set_xticklabels(['Whiteboard wiping · Leave (S5)', 'Door opening · Cross (S5)'], fontsize=10)
@@ -133,7 +131,8 @@ def render():
 def html_fragments():
     legends=[]
     marker_shapes = ['<path d="m10 3 8 8m0-8-8 8"/>', '<path d="M14 2v10M9 7h10"/>', '<path d="m14 2 5 9H9Z"/>', '<path d="m9 3 5 9 5-9Z"/>', '<rect x="10" y="3" width="8" height="8"/>', '<path d="m14 2 4 5-4 5-4-5Z"/>', '<path d="m14 2 5 5-5 5-5-5Z"/>', '<circle cx="14" cy="7" r="4"/>']
-    for i,method in enumerate(DATA['methods']):
+    for i in PLOT_INDICES:
+        method = DATA['methods'][i]
         dash_patterns = ['1 2', '4 2', '5 2 1 2', '1 2', '4 2', '5 2 1 2', '4 2', '']
         dash = f' stroke-dasharray="{dash_patterns[i]}"' if dash_patterns[i] else ''
         legends.append(f'<span><svg viewBox="0 0 28 14" fill="none" stroke="{COLORS[i]}" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28"{dash}/>{marker_shapes[i]}</svg>{html.escape(method)}</span>')
@@ -146,8 +145,7 @@ def html_fragments():
             rows.append(f'<tr{cls}><th scope="row">{method}</th>'+''.join(f'<td>{v}%</td>' for v in rates)+'</tr>')
         tables.append(f'<h4>{task["name"]}</h4><div class="table-shell" tabindex="0" role="region" aria-label="{task["name"]} stage values"><table><caption class="sr-only">{task["name"]}, all five stages, Table 2</caption><thead><tr><th scope="col">Method</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
     page=ROOT/'index.html';s=page.read_text()
-    bar_legends = [f'<span><svg viewBox="0 0 28 14" aria-hidden="true"><rect x="5" y="2" width="18" height="10" rx="2" fill="{color}"/></svg>{html.escape(method)}</span>' for method,color in zip(DATA['methods'], COLORS)]
-    for key,content in [('stage-method-legend',''.join(legends)), ('final-method-legend',''.join(bar_legends)), ('stage-data-tables',''.join(tables))]:
+    for key,content in [('stage-method-legend',''.join(legends)), ('stage-data-tables',''.join(tables))]:
         pattern = rf'<!-- {key} -->.*?<!-- /{key} -->'
         assert len(re.findall(pattern,s,re.S))==1, key
         s=re.sub(pattern,lambda m:f'<!-- {key} -->{content}<!-- /{key} -->',s,flags=re.S)
