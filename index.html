@@ -205,16 +205,16 @@
           <p class="whole-body-lede">End-effector contact also perturbs the base, so interaction feedback must inform both task actions and body compensation.</p>
           <div class="paradigm-scroll" tabindex="0" role="region" aria-label="Three loco-manipulation paradigms"><div class="paradigm-grid">
             <figure class="paradigm-panel" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight Kinematic VLA">
-              <figcaption class="paradigm-header"><span>01</span><h4>Kinematic VLA</h4><p>Motion commands only</p></figcaption>
-              <img src="assets/diagrams/paradigm-kinematic.svg" width="360" height="510" loading="lazy" alt="Vision and instruction produce nominal task actions for whole-body control, without explicit interaction feedback.">
+              <figcaption class="paradigm-header"><span>01</span><h4>Kinematic VLA</h4><p>Vision-only</p></figcaption>
+              <div class="paradigm-crop" data-crop="60,0,1000,1040" style="aspect-ratio: 1000 / 1040"><img src="assets/motivation.webp" width="2400" height="2264" loading="lazy" style="width: 240.000000000%; left: -6.000000000%; top: 0.000000000%" alt="Original paper figure, Kinematic VLA panel; original labels, arrows, and layout preserved."></div>
             </figure>
             <figure class="paradigm-panel" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight Arm-centric Force-Aware VLA">
-              <figcaption class="paradigm-header"><span>02</span><h4>Arm-centric Force-Aware VLA</h4><p>Force feedback for task adaptation</p></figcaption>
-              <img src="assets/diagrams/paradigm-arm-force.svg" width="360" height="510" loading="lazy" alt="Contact feedback reaches the VLA for manipulation, with no dedicated body-compensation pathway.">
+              <figcaption class="paradigm-header"><span>02</span><h4>Arm-centric Force-Aware VLA</h4><p>Force for manipulation only</p></figcaption>
+              <div class="paradigm-crop" data-crop="1105,0,1120,1040" style="aspect-ratio: 1120 / 1040"><img src="assets/motivation.webp" width="2400" height="2264" loading="lazy" style="width: 214.285714286%; left: -98.660714286%; top: 0.000000000%" alt="Original paper figure, Arm-centric Force-Aware VLA panel; original labels, arrows, and layout preserved."></div>
             </figure>
             <figure class="paradigm-panel" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight FWBC-VLA">
-              <figcaption class="paradigm-header"><span>03</span><h4>FWBC-VLA</h4><p>Shared feedback for task and body</p></figcaption>
-              <img src="assets/diagrams/paradigm-fwbc.svg" width="360" height="510" loading="lazy" alt="Sensorless interaction estimation supplies force tokens to the VLA and projected-load features to body compensation before whole-body execution.">
+              <figcaption class="paradigm-header"><span>03</span><h4>FWBC-VLA</h4><p>Shared dual-loop interaction feedback</p></figcaption>
+              <div class="paradigm-crop" data-crop="80,1090,2320,1110" style="aspect-ratio: 2320 / 1110"><img src="assets/motivation.webp" width="2400" height="2264" loading="lazy" style="width: 103.448275862%; left: -3.448275862%; top: -98.198198198%" alt="Original paper figure, FWBC-VLA panel; original labels, arrows, and layout preserved."></div>
             </figure>
           </div></div>
         </section>
@@ -223,7 +223,7 @@
       <section id="dataset" class="dataset-section" aria-labelledby="dataset-title">
         <div class="section-head"><div><p class="eyebrow">03 / Data collection</p><h2 id="dataset-title">WL&amp;Arm Dataset</h2></div><span class="status-label">Dataset coming soon</span></div>
         <div class="dataset-layout">
-          <figure class="dataset-visual"><img src="assets/dataset.webp" loading="lazy" alt="WL&Arm dataset composition and Pico-based teleoperation controls"><figcaption class="sr-only">Dataset composition and the teleoperation interface.</figcaption></figure>
+          <figure class="dataset-visual"><div class="dataset-image"><img src="assets/dataset.webp" width="2600" height="876" loading="lazy" alt="WL&amp;Arm dataset composition with a 200 Hz bracket label and Pico-based teleoperation controls"><svg class="dataset-annotation" viewBox="0 0 2600 876" aria-hidden="true"><text class="dataset-rate-label" x="650" y="62" text-anchor="middle">200 Hz</text></svg></div><figcaption class="sr-only">Dataset composition and the teleoperation interface.</figcaption></figure>
           <div class="dataset-copy">
           <p class="dataset-lede">More than <strong>5,000 episodes.</strong><br>From teleoperation to contact-aware actions.</p>
           <div><p>Wheeled-legged loco-manipulation demonstrations are collected with a Pico-based force-intent interface. High-rate proprioception supports contact estimation; real-robot demonstrations support action learning.</p><p>Force-intent commands are recorded as metadata, rather than used as deployed policy inputs.</p></div>

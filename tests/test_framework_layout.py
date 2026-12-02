@@ -7,7 +7,7 @@ import argparse
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / 'artifacts/homepage-framework-layout-20261202'
+OUT = ROOT.parent / 'artifacts/homepage-original-crops-20261202'
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -43,10 +43,17 @@ def check(url):
         expect(panels).to_have_count(3)
         boxes=[x.bounding_box() for x in panels.all()]
         assert max(b['y'] for b in boxes)-min(b['y'] for b in boxes)<1
-        assert max(b['width'] for b in boxes)-min(b['width'] for b in boxes)<1
+        # Use the original bitmap at the same scale in all three crop windows.
+        crop_widths=[1000,1120,2320]
+        scales=[box['width']/width for box,width in zip(boxes,crop_widths)]
+        assert max(scales)-min(scales)<0.001
         for img in panels.locator('img').all():
+            assert img.get_attribute('src')=='assets/motivation.webp', 'Comparison must use original pixels, never a redraw'
             img.scroll_into_view_if_needed()
         page.wait_for_function("[...document.querySelectorAll('.paradigm-panel img')].every(el=>el.complete && el.naturalWidth>0)")
+        assert panels.locator('img').evaluate_all('els=>els.every(el=>el.naturalWidth===2400 && el.naturalHeight===2264)')
+        expect(page.locator('.dataset-rate-label')).to_have_text('200 Hz')
+        page.locator('.dataset-visual').screenshot(path=str(OUT/'dataset-200hz-desktop.png'))
         section.screenshot(path=str(OUT/'comparison-default.png'))
         ours=panels.nth(2)
         ours.hover()
@@ -64,6 +71,7 @@ def check(url):
             page.set_viewport_size({'width':width,'height':844});page.wait_for_timeout(150)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         section.screenshot(path=str(OUT/'comparison-mobile.png'))
+        page.locator('.dataset-visual').screenshot(path=str(OUT/'dataset-200hz-mobile.png'))
         assert errors==[],errors
 
         context=browser.new_context(viewport={'width':390,'height':844}, has_touch=True, is_mobile=True, reduced_motion='reduce')
@@ -75,7 +83,7 @@ def check(url):
         active.tap()
         expect(mobile.locator('.paradigm-panel').nth(0)).to_have_css('opacity','1')
         browser.close()
-    print('PASS: fixed hint across all selections, one-line desktop module titles, visible three-panel comparison, hover/focus/touch, responsive layout')
+    print('PASS: original-image crops at equal scale, 200 Hz label, fixed hint and title layout, comparison hover/focus/touch, responsive layout')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--url');args=parser.parse_args()

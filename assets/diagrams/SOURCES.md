@@ -1,9 +1,15 @@
-# Paradigm comparison
+# Original paradigm figure crops
 
-These three native SVG schematics re-layout the existing manuscript's Introduction figure, “Comparison of VLA loco-manipulation paradigms” (`paper/main.tex`, label `fig:paradigms`; original website image `assets/motivation.webp`).
+The homepage displays three CSS crop windows into the **unchanged original** `assets/motivation.webp` (2400 × 2264). No diagram text, shapes, or connections are redrawn. All three panels use the same display scale, with column widths proportional to the original crop widths.
 
-- Kinematic VLA: nominal task actions reach whole-body control without explicit interaction feedback.
-- Arm-centric force-aware VLA: contact feedback informs task adaptation, without a dedicated body-compensation branch.
-- FWBC-VLA: sensorless interaction estimation provides force tokens and projected load for the task and body-compensation pathways.
+| Panel | Left | Top | Width | Height |
+| --- | ---: | ---: | ---: | ---: |
+| Kinematic VLA | 60 | 0 | 1000 | 1040 |
+| Arm-centric force-aware VLA | 1105 | 0 | 1120 | 1040 |
+| FWBC-VLA | 80 | 1090 | 2320 | 1110 |
 
-The robot glyph is a schematic, and the diagrams introduce no new evaluation results. Rebuild using `python3 homepage/tools/generate_paradigm_diagrams.py` from the project root.
+Coordinates are source-image pixels. The crops exclude shared divider lines and outside whitespace; each panel keeps its original internal layout and labels.
+
+Original image SHA-256: `a09c8be28646f4401fb613430daf7c3ea49802a8b11dd2c4c449333cf233773e`.
+
+The native SVG redraws and their generator were removed at the user's request. The `200 Hz` dataset label is a text overlay at the existing bracket; `assets/dataset.webp` remains unchanged.
