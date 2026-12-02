@@ -6,9 +6,9 @@ The homepage displays three CSS crop windows into the **unchanged original** `as
 | --- | ---: | ---: | ---: | ---: |
 | Kinematic VLA | 60 | 0 | 1000 | 1040 |
 | Arm-centric force-aware VLA | 1105 | 0 | 1120 | 1040 |
-| FWBC-VLA | 80 | 1090 | 2320 | 1110 |
+| FWBC-VLA | 80 | 1090 | 2020 | 1110 |
 
-Coordinates are source-image pixels. The crops exclude shared divider lines and outside whitespace; each panel keeps its original internal layout and labels.
+Coordinates are source-image pixels. The crops exclude shared divider lines and outside whitespace; each panel keeps its original internal layout and labels. The FWBC-VLA crop ends at x = 2100 to exclude the vertical right-side caption, as requested.
 
 Original image SHA-256: `a09c8be28646f4401fb613430daf7c3ea49802a8b11dd2c4c449333cf233773e`.
 

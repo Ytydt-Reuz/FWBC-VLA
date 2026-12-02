@@ -7,7 +7,7 @@ import argparse
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / 'artifacts/homepage-original-crops-20261202'
+OUT = ROOT.parent / 'artifacts/homepage-trim-caption-20261202'
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -21,7 +21,16 @@ def check(url):
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(url, wait_until='networkidle')
         expect(page.locator('#method-title')).to_have_text('Framework')
+        page.evaluate('document.fonts.ready')
+        for width in (1440,1280):
+            page.set_viewport_size({'width':width,'height':1200})
+            for selector in ('#method > .lede','#results > .lede','.whole-body-lede'):
+                assert page.locator(selector).evaluate('el=>el.clientHeight <= parseFloat(getComputedStyle(el).lineHeight)+1'), (width,selector)
+        page.set_viewport_size({'width':1440,'height':1200})
         expect(page.locator('#method-diagram')).to_have_class('method-viewer is-enhanced')
+        page.locator('#method-diagram').scroll_into_view_if_needed()
+        page.wait_for_load_state('networkidle')
+        page.evaluate('document.fonts.ready')
         hint=page.locator('.method-hint')
         assert hint.evaluate("el => !el.closest('.method-note')")
         y=hint.evaluate('el=>el.getBoundingClientRect().top + scrollY')
@@ -44,7 +53,7 @@ def check(url):
         boxes=[x.bounding_box() for x in panels.all()]
         assert max(b['y'] for b in boxes)-min(b['y'] for b in boxes)<1
         # Use the original bitmap at the same scale in all three crop windows.
-        crop_widths=[1000,1120,2320]
+        crop_widths=[1000,1120,2020]
         scales=[box['width']/width for box,width in zip(boxes,crop_widths)]
         assert max(scales)-min(scales)<0.001
         for img in panels.locator('img').all():
