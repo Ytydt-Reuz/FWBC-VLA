@@ -188,18 +188,36 @@
       </section>
 
       <section id="method" aria-labelledby="method-title">
-        <div class="section-head"><div><p class="eyebrow">02 / Method</p><h2 id="method-title">A force-aware bridge from VLA to WBC</h2></div><a class="text-link" href="https://arxiv.org/abs/2609.03889" target="_blank" rel="noopener">Read the paper</a></div>
+        <div class="section-head"><div><p class="eyebrow">02 / Method</p><h2 id="method-title">Framework</h2></div><a class="text-link" href="https://arxiv.org/abs/2609.03889" target="_blank" rel="noopener">Read the paper</a></div>
         <p class="lede">One sensorless interaction estimate supports force-conditioned task actions and compensation for the load transmitted to the robot body.</p>
         <figure class="method-viewer" id="method-diagram">
           <div class="method-scroll" role="region" aria-label="Interactive Method diagram" tabindex="0"><div class="method-canvas"><img class="method-base" src="assets/framework.webp" width="3000" height="1056" loading="lazy" alt="FWBC-VLA framework: HSR-Force feeds force tokens to VLA and projected load to whole-body compensation"></div></div>
-          <figcaption class="method-note"><strong id="method-selection-title">Two paths, one interaction estimate</strong><p id="method-description" aria-live="polite">HSR-Force supplies interaction history to the VLA and projected load to base compensation.</p><span class="method-hint"><span class="method-hint-pointer">Hover a module or arrow to explore. Click to keep a selection; Esc to reset.</span><span class="method-hint-touch">Swipe to explore the diagram. Tap a module or arrow for details; tap again to reset.</span></span></figcaption>
+          <p class="method-hint"><span class="method-hint-pointer">Hover a module or arrow to explore. Click to keep a selection; Esc to reset.</span><span class="method-hint-touch">Swipe to explore the diagram. Tap a module or arrow for details; tap again to reset.</span></p>
+          <figcaption class="method-note"><strong id="method-selection-title">Two paths, one interaction estimate</strong><p id="method-description" aria-live="polite">HSR-Force supplies interaction history to the VLA and projected load to base compensation.</p></figcaption>
         </figure>
         <div class="method-grid">
           <article class="method-card"><span class="method-tag"><span>01</span> Perception</span><h3>HSR-Force</h3><p>State and history experts with a fixed gate estimate interaction residuals at 200 Hz.</p></article>
           <article class="method-card"><span class="method-tag"><span>02</span> Action</span><h3>Force-conditioned VLA</h3><p>Short interaction histories become force tokens that condition the VLA action expert.</p></article>
           <article class="method-card"><span class="method-tag"><span>03</span> Compensation</span><h3>Whole-body feedback</h3><p>Projected load proxies, IMU feedback, and nominal actions inform bounded base corrections.</p></article>
         </div>
-        <details class="detail-panel"><summary>Why does force feedback need to reach the whole body?</summary><div class="detail-body"><figure class="media-frame figure-panel"><img src="assets/motivation.webp" loading="lazy" alt="Comparison of kinematic VLA, arm-centric force-aware VLA, and FWBC-VLA dual feedback"><figcaption>FWBC-VLA shares interaction information across manipulation and body compensation.</figcaption></figure><p>End-effector contact propagates through the arm to the base. Force conditioning adapts the manipulation action; body compensation addresses its whole-body consequences. Both pathways use the same sensorless interaction representation.</p></div></details>
+        <section class="whole-body-feedback" id="whole-body-feedback" aria-labelledby="whole-body-title">
+          <h3 id="whole-body-title">Why does force feedback need to reach the whole body?</h3>
+          <p class="whole-body-lede">End-effector contact also perturbs the base, so interaction feedback must inform both task actions and body compensation.</p>
+          <div class="paradigm-scroll" tabindex="0" role="region" aria-label="Three loco-manipulation paradigms"><div class="paradigm-grid">
+            <figure class="paradigm-panel" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight Kinematic VLA">
+              <figcaption class="paradigm-header"><span>01</span><h4>Kinematic VLA</h4><p>Motion commands only</p></figcaption>
+              <img src="assets/diagrams/paradigm-kinematic.svg" width="360" height="510" loading="lazy" alt="Vision and instruction produce nominal task actions for whole-body control, without explicit interaction feedback.">
+            </figure>
+            <figure class="paradigm-panel" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight Arm-centric Force-Aware VLA">
+              <figcaption class="paradigm-header"><span>02</span><h4>Arm-centric Force-Aware VLA</h4><p>Force feedback for task adaptation</p></figcaption>
+              <img src="assets/diagrams/paradigm-arm-force.svg" width="360" height="510" loading="lazy" alt="Contact feedback reaches the VLA for manipulation, with no dedicated body-compensation pathway.">
+            </figure>
+            <figure class="paradigm-panel" tabindex="0" role="button" aria-pressed="false" aria-label="Highlight FWBC-VLA">
+              <figcaption class="paradigm-header"><span>03</span><h4>FWBC-VLA</h4><p>Shared feedback for task and body</p></figcaption>
+              <img src="assets/diagrams/paradigm-fwbc.svg" width="360" height="510" loading="lazy" alt="Sensorless interaction estimation supplies force tokens to the VLA and projected-load features to body compensation before whole-body execution.">
+            </figure>
+          </div></div>
+        </section>
       </section>
 
       <section id="dataset" class="dataset-section" aria-labelledby="dataset-title">
@@ -283,5 +301,6 @@
     <script src="assets/script.js"></script>
     <script src="assets/charts.js"></script>
     <script src="assets/method.js"></script>
+    <script src="assets/paradigms.js"></script>
   </body>
 </html>
