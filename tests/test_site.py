@@ -123,7 +123,7 @@ class SitePublishingTest(unittest.TestCase):
         missing = [asset for asset in self.parser.local_assets if not (ROOT / asset).is_file()]
         self.assertEqual(missing, [])
 
-    def test_css_image_assets_exist_and_use_webp(self):
+    def test_css_assets_exist_and_use_supported_formats(self):
         css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
         sources = re.findall(r'url\(["\']?([^"\')]+)', css)
 
@@ -132,7 +132,7 @@ class SitePublishingTest(unittest.TestCase):
                 continue
             asset = ROOT / "assets" / source
             self.assertTrue(asset.is_file(), source)
-            self.assertTrue(source.endswith((".webp", ".svg")), source)
+            self.assertTrue(source.endswith((".webp", ".svg", ".woff2", ".ttf")), source)
 
     def test_search_metadata_uses_canonical_absolute_urls(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
