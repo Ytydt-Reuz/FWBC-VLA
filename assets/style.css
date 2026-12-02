@@ -146,7 +146,7 @@ sup { font-size: .7em; line-height: 0; color: var(--accent); margin-left: 2px; }
 .org sup { margin-top: 3px; font-size: .7rem; }
 .org img { align-self: center; object-fit: contain; height: 44px; width: auto; transition: transform .2s ease,filter .2s ease; }
 .org:hover img, .org:focus-visible img { transform: translateY(-2px) scale(1.035); }
-.org-deep img { height: 28px; filter: invert(1); }
+.org-deep img { height: 28px; }
 .org-zgca img { height: 30px; }
 .affiliations { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px 17px; margin: 0 auto; max-width: 870px; font-size: .76rem; color: var(--muted); }
 .affiliations span { display: inline-block; }
