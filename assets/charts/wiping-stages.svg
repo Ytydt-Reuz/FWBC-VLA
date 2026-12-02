@@ -1114,7 +1114,7 @@ z
 L 389.88 221.4
 " style="fill: none; stroke: #c4d5e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_18">
+   <g id="series-0-line">
     <path d="M 58.754009 108.771429
 L 137.970753 131.297143
 L 217.187498 213.891429
@@ -1136,7 +1136,7 @@ L 2.2 2.2
      <use xlink:href="#m1e3be3c67e" x="375.620986" y="221.4" style="fill: #ffffff; stroke: #8495ad; stroke-width: 1.2"/>
     </g>
    </g>
-   <g id="line2d_19">
+   <g id="series-1-line">
     <path d="M 58.754009 101.262857
 L 137.970753 116.28
 L 217.187498 198.874286
@@ -1158,7 +1158,7 @@ L 0 -2.2
      <use xlink:href="#mb59328e97d" x="375.620986" y="221.4" style="fill: #ffffff; stroke: #ae7f9b; stroke-width: 1.2"/>
     </g>
    </g>
-   <g id="line2d_20">
+   <g id="series-2-line">
     <path d="M 58.754009 71.228571
 L 137.970753 168.84
 L 217.187498 183.857143
@@ -1180,7 +1180,7 @@ z
      <use xlink:href="#mf8dc5fdfb1" x="375.620986" y="198.874286" style="fill: #ffffff; stroke: #d59038; stroke-width: 1.2; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_21">
+   <g id="series-3-line">
     <path d="M 58.754009 78.737143
 L 137.970753 153.822857
 L 217.187498 206.382857
@@ -1202,7 +1202,7 @@ z
      <use xlink:href="#mbd3a200eaf" x="375.620986" y="221.4" style="fill: #ffffff; stroke: #897db2; stroke-width: 1.2; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_22">
+   <g id="series-4-line">
     <path d="M 58.754009 86.245714
 L 137.970753 101.262857
 L 217.187498 138.805714
@@ -1225,7 +1225,7 @@ z
      <use xlink:href="#m7b4c5f93f2" x="375.620986" y="183.857143" style="fill: #ffffff; stroke: #3b8a89; stroke-width: 1.2; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_23">
+   <g id="series-5-line">
     <path d="M 58.754009 63.72
 L 137.970753 93.754286
 L 217.187498 153.822857
@@ -1248,7 +1248,7 @@ z
      <use xlink:href="#m37dfd363dc" x="375.620986" y="176.348571" style="fill: #ffffff; stroke: #6c91b6; stroke-width: 1.2; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_24">
+   <g id="series-7-line">
     <path d="M 58.754009 56.211429
 L 137.970753 63.72
 L 217.187498 78.737143
@@ -1276,7 +1276,7 @@ z
      <use xlink:href="#ma6f6ed4214" x="375.620986" y="101.262857" style="fill: #2674d9; stroke: #2674d9; stroke-width: 1.2"/>
     </g>
    </g>
-   <g id="text_13">
+   <g id="series-7-label-0">
     <!-- 88% -->
     <g style="fill: #2674d9" transform="translate(47.905455 43.311429)scale(0.095 -0.095)">
      <defs>
@@ -1402,7 +1402,7 @@ z
      <use xlink:href="#PlusJakartaSans-SemiBold-25" x="126.199982"/>
     </g>
    </g>
-   <g id="text_14">
+   <g id="series-7-label-1">
     <!-- 84% -->
     <g style="fill: #2674d9" transform="translate(127.050949 50.82)scale(0.095 -0.095)">
      <defs>
@@ -1433,7 +1433,7 @@ z
      <use xlink:href="#PlusJakartaSans-SemiBold-25" x="127.699982"/>
     </g>
    </g>
-   <g id="text_15">
+   <g id="series-7-label-2">
     <!-- 76% -->
     <g style="fill: #2674d9" transform="translate(206.846599 65.837143)scale(0.095 -0.095)">
      <defs>
@@ -1489,7 +1489,7 @@ z
      <use xlink:href="#PlusJakartaSans-SemiBold-25" x="115.499985"/>
     </g>
    </g>
-   <g id="text_16">
+   <g id="series-7-label-3">
     <!-- 64% -->
     <g style="fill: #2674d9" transform="translate(285.626937 88.362857)scale(0.095 -0.095)">
      <use xlink:href="#PlusJakartaSans-SemiBold-36"/>
@@ -1497,7 +1497,7 @@ z
      <use xlink:href="#PlusJakartaSans-SemiBold-25" x="124.699982"/>
     </g>
    </g>
-   <g id="text_17">
+   <g id="series-7-label-4">
     <!-- 64% -->
     <g style="fill: #2674d9" transform="translate(364.843681 88.362857)scale(0.095 -0.095)">
      <use xlink:href="#PlusJakartaSans-SemiBold-36"/>

@@ -89,13 +89,15 @@ def render():
         ax = base_axes(fig, [.12, .18, .83, .73]); ax.set_xlim(-.12, 4.18)
         for i in PLOT_INDICES:
             method, rates = DATA['methods'][i], task['rates'][i]
-            ax.plot(range(5), rates, color=COLORS[i], linestyle=STYLES[i], marker=MARKERS[i],
+            line, = ax.plot(range(5), rates, color=COLORS[i], linestyle=STYLES[i], marker=MARKERS[i],
                     markersize=5.5 if i==7 else 4.4, linewidth=2.7 if i==7 else 1.3,
                     markeredgewidth=1.2, markerfacecolor=BG if i<7 else COLORS[i],
                     label=method, clip_on=False, zorder=3+i)
+            line.set_gid(f'series-{i}-line')
         ax.set_xticks(range(5)); ax.set_xticklabels([f'S{i+1}\n{stage}' for i,stage in enumerate(task['stages'])], fontsize=8.8)
         for x,y in enumerate(task['rates'][-1]):
-            ax.annotate(f'{y}%', (x,y), xytext=(0,11), textcoords='offset points', ha='center', va='bottom', color=COLORS[-1], fontsize=9.5, fontweight=600, zorder=30)
+            label = ax.annotate(f'{y}%', (x,y), xytext=(0,11), textcoords='offset points', ha='center', va='bottom', color=COLORS[-1], fontsize=9.5, fontweight=600, zorder=30)
+            label.set_gid(f'series-7-label-{x}')
         save(fig, task['id']+'-stages')
         fig = plt.figure(figsize=(5.7, 3.75), facecolor=BG)
         ax = base_axes(fig, [.12, .18, .83, .73])
@@ -103,10 +105,14 @@ def render():
         labels = ['Open\nVLA', 'Star\nVLA', 'OpenPI\n0.5', 'GR00T\nN1.6', 'ACP', 'Force\nVLA', 'FWBC\nGT', 'FWBC\nVLA']
         for position, i in enumerate(PLOT_INDICES):
             value = task['rates'][i][-1]
-            ax.bar(position, value, width=.65, color=COLORS[i], zorder=3)
-            ax.text(position, value+2.5, f'{value}%', ha='center', va='bottom', fontsize=9,
+            bar, = ax.bar(position, value, width=.65, color=COLORS[i], zorder=3)
+            bar.set_gid(f'series-{i}-bar')
+            label = ax.text(position, value+2.5, f'{value}%', ha='center', va='bottom', fontsize=9,
                     color=COLORS[i] if i==7 else INK, fontweight=600 if i==7 else 400)
+            label.set_gid(f'series-{i}-label')
         ax.set_xticks(range(len(PLOT_INDICES))); ax.set_xticklabels([labels[i] for i in PLOT_INDICES], fontsize=7.6)
+        for i, label in zip(PLOT_INDICES, ax.get_xticklabels()):
+            label.set_gid(f'series-{i}-tick')
         save(fig, task['id']+'-final')
     fig = plt.figure(figsize=(10.6, 4.25), facecolor=BG)
     ax = base_axes(fig, [.075, .16, .895, .75]); ax.set_xlim(-.58, 1.58)
@@ -135,7 +141,7 @@ def html_fragments():
         method = DATA['methods'][i]
         dash_patterns = ['1 2', '4 2', '5 2 1 2', '1 2', '4 2', '5 2 1 2', '4 2', '']
         dash = f' stroke-dasharray="{dash_patterns[i]}"' if dash_patterns[i] else ''
-        legends.append(f'<span><svg viewBox="0 0 28 14" fill="none" stroke="{COLORS[i]}" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28"{dash}/>{marker_shapes[i]}</svg>{html.escape(method)}</span>')
+        legends.append(f'<button type="button" class="chart-legend-item" data-method="{i}" aria-pressed="false" aria-label="Highlight {html.escape(method)} in all charts"><svg viewBox="0 0 28 14" fill="none" stroke="{COLORS[i]}" stroke-width="1.6" aria-hidden="true"><path d="M0 7h28"{dash}/>{marker_shapes[i]}</svg>{html.escape(method)}</button>')
     tables=[]
     for task in DATA['tasks']:
         head=''.join(f'<th scope="col">S{i+1}<br>{name}</th>' for i,name in enumerate(task['stages']))

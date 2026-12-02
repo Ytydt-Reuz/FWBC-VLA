@@ -39,7 +39,7 @@ z
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1"/>
-     <g id="text_1">
+     <g id="series-0-tick">
       <!-- Open -->
       <g style="fill: #405773" transform="translate(69.192965 236.153437)scale(0.076 -0.076)">
        <defs>
@@ -226,7 +226,7 @@ z
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
-     <g id="text_2">
+     <g id="series-1-tick">
       <!-- Star -->
       <g style="fill: #405773" transform="translate(118.853321 236.153437)scale(0.076 -0.076)">
        <defs>
@@ -363,7 +363,7 @@ z
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
-     <g id="text_3">
+     <g id="series-2-tick">
       <!-- OpenPI -->
       <g style="fill: #405773" transform="translate(159.100957 236.153437)scale(0.076 -0.076)">
        <defs>
@@ -488,7 +488,7 @@ z
     </g>
     <g id="xtick_4">
      <g id="line2d_4"/>
-     <g id="text_4">
+     <g id="series-3-tick">
       <!-- GR00T -->
       <g style="fill: #405773" transform="translate(206.499719 236.153437)scale(0.076 -0.076)">
        <defs>
@@ -647,7 +647,7 @@ z
     </g>
     <g id="xtick_5">
      <g id="line2d_5"/>
-     <g id="text_5">
+     <g id="series-4-tick">
       <!-- ACP -->
       <g style="fill: #405773" transform="translate(258.337355 236.153437)scale(0.076 -0.076)">
        <defs>
@@ -689,7 +689,7 @@ z
     </g>
     <g id="xtick_6">
      <g id="line2d_6"/>
-     <g id="text_6">
+     <g id="series-5-tick">
       <!-- Force -->
       <g style="fill: #405773" transform="translate(302.289992 236.153437)scale(0.076 -0.076)">
        <defs>
@@ -779,7 +779,7 @@ z
     </g>
     <g id="xtick_7">
      <g id="line2d_7"/>
-     <g id="text_7">
+     <g id="series-7-tick">
       <!-- FWBC -->
       <g style="fill: #405773" transform="translate(348.00191 236.153437)scale(0.076 -0.076)">
        <defs>
@@ -860,7 +860,7 @@ L 389.88 221.4
 " clip-path="url(#p840b0cb898)" style="fill: none; stroke: #e1ebf5; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_9"/>
-     <g id="text_8">
+     <g id="text_1">
       <!-- 0 -->
       <g style="fill: #405773" transform="translate(33.659719 224.806641)scale(0.09 -0.09)">
        <use xlink:href="#PlusJakartaSans-Regular-30"/>
@@ -874,7 +874,7 @@ L 389.88 183.857143
 " clip-path="url(#p840b0cb898)" style="fill: none; stroke: #e1ebf5; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_11"/>
-     <g id="text_9">
+     <g id="text_2">
       <!-- 20 -->
       <g style="fill: #405773" transform="translate(28.259719 187.263783)scale(0.09 -0.09)">
        <defs>
@@ -917,7 +917,7 @@ L 389.88 146.314286
 " clip-path="url(#p840b0cb898)" style="fill: none; stroke: #e1ebf5; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_13"/>
-     <g id="text_10">
+     <g id="text_3">
       <!-- 40 -->
       <g style="fill: #405773" transform="translate(27.989719 149.720926)scale(0.09 -0.09)">
        <defs>
@@ -955,7 +955,7 @@ L 389.88 108.771429
 " clip-path="url(#p840b0cb898)" style="fill: none; stroke: #e1ebf5; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_15"/>
-     <g id="text_11">
+     <g id="text_4">
       <!-- 60 -->
       <g style="fill: #405773" transform="translate(28.286438 112.178069)scale(0.09 -0.09)">
        <use xlink:href="#PlusJakartaSans-Regular-36"/>
@@ -970,7 +970,7 @@ L 389.88 71.228571
 " clip-path="url(#p840b0cb898)" style="fill: none; stroke: #e1ebf5; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_17"/>
-     <g id="text_12">
+     <g id="text_5">
       <!-- 80 -->
       <g style="fill: #405773" transform="translate(28.008 74.635212)scale(0.09 -0.09)">
        <defs>
@@ -1040,7 +1040,7 @@ L 389.88 33.685714
 " clip-path="url(#p840b0cb898)" style="fill: none; stroke: #e1ebf5; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_19"/>
-     <g id="text_13">
+     <g id="text_6">
       <!-- 100 -->
       <g style="fill: #405773" transform="translate(23.733 37.092355)scale(0.09 -0.09)">
        <use xlink:href="#PlusJakartaSans-Regular-31"/>
@@ -1049,7 +1049,7 @@ L 389.88 33.685714
       </g>
      </g>
     </g>
-    <g id="text_14">
+    <g id="text_7">
      <!-- Success rate (%) -->
      <g style="fill: #405773" transform="translate(13.833 160.228047)rotate(-90)scale(0.095 -0.095)">
       <defs>
@@ -1226,7 +1226,7 @@ z
 L 389.88 221.4
 " style="fill: none; stroke: #c4d5e7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_4">
+   <g id="series-0-bar">
     <path d="M 64.413123 221.4
 L 94.74337 221.4
 L 94.74337 221.4
@@ -1234,14 +1234,14 @@ L 64.413123 221.4
 z
 " clip-path="url(#p840b0cb898)" style="fill: #8495ad"/>
    </g>
-   <g id="text_15">
+   <g id="series-0-label">
     <!-- 0% -->
     <g style="fill: #405773" transform="translate(71.900825 214.907143)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
-   <g id="patch_5">
+   <g id="series-1-bar">
     <path d="M 111.075041 221.4
 L 141.405288 221.4
 L 141.405288 221.4
@@ -1249,14 +1249,14 @@ L 111.075041 221.4
 z
 " clip-path="url(#p840b0cb898)" style="fill: #ae7f9b"/>
    </g>
-   <g id="text_16">
+   <g id="series-1-label">
     <!-- 0% -->
     <g style="fill: #405773" transform="translate(118.562743 214.907143)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
-   <g id="patch_6">
+   <g id="series-2-bar">
     <path d="M 157.736959 221.4
 L 188.067205 221.4
 L 188.067205 198.874286
@@ -1264,7 +1264,7 @@ L 157.736959 198.874286
 z
 " clip-path="url(#p840b0cb898)" style="fill: #d59038"/>
    </g>
-   <g id="text_17">
+   <g id="series-2-label">
     <!-- 12% -->
     <g style="fill: #405773" transform="translate(164.149582 192.381429)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-31"/>
@@ -1272,7 +1272,7 @@ z
      <use xlink:href="#PlusJakartaSans-Regular-25" x="97.099976"/>
     </g>
    </g>
-   <g id="patch_7">
+   <g id="series-3-bar">
     <path d="M 204.398877 221.4
 L 234.729123 221.4
 L 234.729123 221.4
@@ -1280,14 +1280,14 @@ L 204.398877 221.4
 z
 " clip-path="url(#p840b0cb898)" style="fill: #897db2"/>
    </g>
-   <g id="text_18">
+   <g id="series-3-label">
     <!-- 0% -->
     <g style="fill: #405773" transform="translate(211.886578 214.907143)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-30"/>
      <use xlink:href="#PlusJakartaSans-Regular-25" x="73.199982"/>
     </g>
    </g>
-   <g id="patch_8">
+   <g id="series-4-bar">
     <path d="M 251.060795 221.4
 L 281.391041 221.4
 L 281.391041 183.857143
@@ -1295,7 +1295,7 @@ L 251.060795 183.857143
 z
 " clip-path="url(#p840b0cb898)" style="fill: #3b8a89"/>
    </g>
-   <g id="text_19">
+   <g id="series-4-label">
     <!-- 20% -->
     <g style="fill: #405773" transform="translate(255.848496 177.364286)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-32"/>
@@ -1303,7 +1303,7 @@ z
      <use xlink:href="#PlusJakartaSans-Regular-25" x="133.199966"/>
     </g>
    </g>
-   <g id="patch_9">
+   <g id="series-5-bar">
     <path d="M 297.722712 221.4
 L 328.052959 221.4
 L 328.052959 176.348571
@@ -1311,7 +1311,7 @@ L 297.722712 176.348571
 z
 " clip-path="url(#p840b0cb898)" style="fill: #6c91b6"/>
    </g>
-   <g id="text_20">
+   <g id="series-5-label">
     <!-- 24% -->
     <g style="fill: #405773" transform="translate(302.969554 169.855714)scale(0.09 -0.09)">
      <use xlink:href="#PlusJakartaSans-Regular-32"/>
@@ -1319,7 +1319,7 @@ z
      <use xlink:href="#PlusJakartaSans-Regular-25" x="122.999969"/>
     </g>
    </g>
-   <g id="patch_10">
+   <g id="series-7-bar">
     <path d="M 344.38463 221.4
 L 374.714877 221.4
 L 374.714877 101.262857
@@ -1327,7 +1327,7 @@ L 344.38463 101.262857
 z
 " clip-path="url(#p840b0cb898)" style="fill: #2674d9"/>
    </g>
-   <g id="text_21">
+   <g id="series-7-label">
     <!-- 64% -->
     <g style="fill: #2674d9" transform="translate(349.339675 94.77)scale(0.09 -0.09)">
      <defs>
